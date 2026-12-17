@@ -73,13 +73,9 @@
       flex-wrap: wrap;
       gap: 10px;
       margin-top: 14px;
-      align-items: center;
     }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      display: inline-block;
       padding: 10px 16px;
       border-radius: 4px;
       text-decoration: none;
@@ -89,8 +85,8 @@
       cursor: pointer;
     }
     .btn-sm {
-      padding: 7px 12px;
-      font-size: 13px;
+      padding: 6px 12px;
+      font-size: 12px;
     }
     .btn-primary {
       background: #1a73e8;
@@ -106,14 +102,20 @@
       border: 1px solid #dadce0;
     }
     .btn-voice {
-      background: #e8f0fe;
-      color: #1967d2;
-      border: 1px solid #d2e3fc;
+      background: #f1f3f4;
+      color: #202124;
+      border: 1px solid #dadce0;
     }
     .btn-voice.recording {
-      background: #fce8e6;
-      color: #c5221f;
-      border: 1px solid #fad2cf;
+      background: #ea4335;
+      color: #ffffff;
+      border-color: #d93025;
+      animation: pulseRecord 1.2s infinite;
+    }
+    @keyframes pulseRecord {
+      0% { opacity: 1; }
+      50% { opacity: 0.65; }
+      100% { opacity: 1; }
     }
     .card {
       background: #ffffff;
@@ -163,14 +165,11 @@
     }
     .label-row {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 6px;
-    }
-    .label-row label {
-      margin-bottom: 0;
+      margin-bottom: 4px;
     }
     input[type="text"], textarea, select {
       width: 100%;
@@ -310,31 +309,28 @@
 
       <div class="step-panel" id="panel2">
         <div id="vinBadge" class="summary-box"></div>
-
         <label for="partType" data-i18n="partTypeLabel">Krok 2: Preferencja części</label>
-        <select id="partType" style="margin-bottom: 14px;">
+        <select id="partType" style="margin-bottom: 12px;">
           <option value="any" data-i18n="optAny">Oryginał lub zamiennik (dobierzemy)</option>
           <option value="oem" data-i18n="optOem">Tylko oryginał (OEM)</option>
           <option value="aftermarket" data-i18n="optAftermarket">Zamiennik (Aftermarket)</option>
         </select>
 
         <div class="label-row">
-          <label for="partsInput" data-i18n="partsLabel">Co dokładnie jest potrzebne?</label>
-          <button type="button" id="voiceDictateBtn" class="btn btn-sm btn-voice" data-i18n="voiceStartBtn">🎤 Podyktuj głosowo</button>
+          <label for="partsInput" style="margin-bottom:0;" data-i18n="partsLabel">Co dokładnie jest potrzebne?</label>
+          <button type="button" id="voiceDictateBtn" class="btn btn-sm btn-voice" data-i18n="voiceBtn">🎤 Podyktuj głosowo</button>
         </div>
         <textarea id="partsInput" rows="3" placeholder="np. klocki hamulcowe przód, filtr oleju, łącznik stabilizatora..."></textarea>
         <div id="voiceStatus" class="status-msg"></div>
 
-        <div class="ocr-box">
-          <label for="mechanicPhotoInput" data-i18n="mechLabel">Lub dodaj zdjęcie listy od mechanika (kartka / wydruk)</label>
+        <div class="ocr-box" style="margin-top: 12px;">
+          <label for="mechanicPhotoInput" data-i18n="mechOcrLabel">Zdjęcie listy od mechanika / wyceny (opcjonalnie)</label>
           <input id="mechanicPhotoInput" type="file" accept="image/*" capture="environment" />
-          <div class="status-msg status-warn" id="mechOcrStatus" data-i18n="mechHint">
-            Zrób zdjęcie listy od mechanika — spróbujemy odczytać tekst i dołączymy zdjęcie do zgłoszenia.
-          </div>
+          <div class="status-msg status-warn" id="mechOcrStatus" data-i18n="mechOcrHint">Możesz załączyć zdjęcie kartki od mechanika lub wyceny — odczytamy tekst i przekażemy zdjęcie.</div>
           <img id="mechanicPreview" class="preview-img" alt="Podgląd listy od mechanika" />
-          <div class="btn-row" id="mechActionsRow" style="display: none;">
-            <button type="button" id="insertMechTextBtn" class="btn btn-sm btn-secondary" data-i18n="insertMechTextBtn">Wstaw odczytany tekst do pola powyżej</button>
-            <button type="button" id="clearMechanicPhotoBtn" class="btn btn-sm btn-secondary" data-i18n="clearPhotoBtn">Usuń zdjęcie</button>
+          <div class="btn-row" id="mechOcrBtnRow" style="display:none; margin-top:8px;">
+            <button type="button" id="insertMechTextBtn" class="btn btn-sm btn-secondary" data-i18n="insertMechBtn">Wstaw odczytany tekst do listy</button>
+            <button type="button" id="clearMechanicPhotoBtn" class="btn btn-sm btn-secondary" data-i18n="clearMechBtn">Usuń zdjęcie</button>
           </div>
         </div>
 
@@ -394,6 +390,10 @@
       <p><strong data-i18n="addrLabel">Adres:</strong> ul. Partynicka 62, lok. 2, 53-031 Wrocław</p>
       <p><strong data-i18n="phoneLabel">Telefon:</strong> <a href="tel:+48793942455">+48 793 942 455</a></p>
       <p><strong data-i18n="areaLabel">Obszar działania:</strong> <span data-i18n="areaVal">Wrocław, Polska</span></p>
+      <div class="btn-row" style="margin-top: 12px;">
+        <a class="btn btn-secondary" href="https://maps.app.goo.gl/HmgiQGZK5oTtWzfC9" target="_blank" rel="noopener noreferrer" data-i18n="mapsBtn">Otwórz w Google Maps</a>
+      </div>
+      <p style="margin-top: 8px; font-size: 13px; color: #5f6368;"><span data-i18n="botNoteLabel">Uwaga:</span> <span data-i18n="botNoteVal">Wiadomości i zdjęcia z formularza trafiają bezpośrednio do Telegrama sklepu.</span></p>
     </section>
   </main>
 
@@ -438,22 +438,19 @@
         optOem: "Tylko oryginał (OEM)",
         optAftermarket: "Zamiennik (Aftermarket)",
         partsLabel: "Co dokładnie jest potrzebne?",
-        partsPlaceholder: "np. klocki hamulcowe przód, filtr oleju, łącznik stabilizatora...",
-        voiceStartBtn: "🎤 Podyktuj głosowo",
-        voiceStopBtn: "⏹ Zatrzymaj nagrywanie",
-        voiceListening: "Słucham... Wymień potrzebne części po polsku.",
-        voiceAdded: "Dopisano z głosu. Sprawdź tekst powyżej.",
-        voiceUnsupported: "Twoja przeglądarka nie obsługuje dyktowania głosowego (użyj Chrome lub wpisz ręcznie).",
-        voiceError: "Nie udało się rozpoznać mowy ({err}). Spróbuj ponownie lub wpisz ręcznie.",
-        mechLabel: "Lub dodaj zdjęcie listy od mechanika (kartka / wydruk)",
-        mechHint: "Zrób zdjęcie listy od mechanika — spróbujemy odczytać tekst i dołączymy zdjęcie do zgłoszenia.",
-        mechScanning: "Odczytuję tekst ze zdjęcia listy od mechanika...",
-        mechOcrOk: "Zdjęcie dodane! Odczytano tekst — kliknij przycisk poniżej, jeśli chcesz wstawić go do pola.",
-        mechOcrEmpty: "Zdjęcie dodane! Nie udało się odczytać pisma odręcznego, ale samo zdjęcie zostanie wysłane.",
-        mechOcrErr: "Zdjęcie dodane, ale odczyt OCR nie powiódł się. Samo zdjęcie zostanie dołączone.",
-        insertMechTextBtn: "Wstaw odczytany tekst do pola powyżej",
-        clearPhotoBtn: "Usuń zdjęcie",
-        partsErr: "Wpisz listę części, podyktuj ją głosowo lub dodaj zdjęcie listy od mechanika.",
+        voiceBtn: "🎤 Podyktuj głosowo",
+        voiceListening: "🎙️ Słucham... mów teraz",
+        voiceStopped: "Zakończono nasłuch.",
+        voiceUnsupported: "Twoja przeglądarka nie obsługuje rozpoznawania mowy.",
+        mechOcrLabel: "Zdjęcie listy od mechanika / wyceny (opcjonalnie)",
+        mechOcrHint: "Możesz załączyć zdjęcie kartki od mechanika lub wyceny — odczytamy tekst i przekażemy zdjęcie.",
+        mechOcrScanning: "Odczytuję tekst ze zdjęcia listy...",
+        mechOcrSuccess: "Tekst odczytany! Możesz go wstawić poniżej.",
+        mechOcrEmpty: "Nie udało się rozpoznać tekstu, ale zdjęcie zostało dołączone do zgłoszenia.",
+        mechOcrFail: "Błąd OCR zdjęcia, ale plik pozostaje załączony.",
+        insertMechBtn: "Wstaw odczytany tekst do listy",
+        clearMechBtn: "Usuń zdjęcie",
+        partsErr: "Wpisz nazwę części lub załącz zdjęcie listy od mechanika.",
         backBtn: "Wróć",
         nextContactBtn: "Dalej: kontakt do oddzwonienia",
         nameLabel: "Krok 3: Jak się do Ciebie zwracać?",
@@ -461,9 +458,9 @@
         phoneErr: "Podaj numer telefonu lub kontakt, żeby Tatiana mogła odpowiedzieć.",
         sendBotBtn: "Wyślij do czatu Tatiany (Bot)",
         openTgBtn: "Otwórz Telegram z treścią",
-        tgMissingCfg: "Brak konfiguracji Bot API — użyj przycisku «Otwórz Telegram z treścią» (jeśli dodałeś zdjęcie, dołącz je w czacie).",
+        tgMissingCfg: "Brak konfiguracji Bot API — użyj przycisku «Otwórz Telegram z treścią» lub uzupełnij TELEGRAM_CONFIG w kodzie.",
         tgSentOk: "Zapytanie zostało wysłane do czatu Tatiany w Telegramie!",
-        tgSentPhotoOk: "Zapytanie i zdjęcie listy od mechanika zostały wysłane do czatu Tatiany!",
+        tgSentOkWithPhoto: "Zapytanie oraz zdjęcie listy wysłane do Telegrama!",
         tgSentErr: "Nie udało się wysłać przez Bot API. Użyj przycisku «Otwórz Telegram z treścią».",
         servicesTitle: "Oferta i usługi",
         srv1: "Dobór części oryginalnych i zamienników po numerze VIN",
@@ -478,14 +475,16 @@
         phoneLabel: "Telefon:",
         areaLabel: "Obszar działania:",
         areaVal: "Wrocław, Polska",
+        mapsBtn: "Otwórz w Google Maps",
+        botNoteLabel: "Uwaga:",
+        botNoteVal: "Wiadomości i zdjęcia z formularza trafiają bezpośrednio do Telegrama sklepu.",
         msgTitle: "🚗 Nowe zapytanie VIN (AUTOPLOTPL)",
         msgVin: "VIN",
         msgParts: "Części",
-        msgPartsFromPhoto: "(wg załączonego zdjęcia listy od mechanika)",
-        msgPhotoAttached: "Zdjęcie listy: Załączono ({name})",
         msgType: "Opcja",
         msgName: "Klient",
-        msgContact: "Kontakt"
+        msgContact: "Kontakt",
+        msgAttachedPhoto: "Załączono zdjęcie listy od mechanika: TAK"
       },
       ru: {
         title: "AUTOPLOTPL — Магазин автозапчастей во Вроцлаве",
@@ -517,22 +516,19 @@
         optOem: "Только оригинал (OEM)",
         optAftermarket: "Аналог (Aftermarket)",
         partsLabel: "Что именно нужно подобрать?",
-        partsPlaceholder: "напр. передние тормозные колодки, масляный фильтр, стойка стабилизатора...",
-        voiceStartBtn: "🎤 Надиктовать голосом",
-        voiceStopBtn: "⏹ Остановить запись",
-        voiceListening: "Слушаю... Продиктуйте список запчастей.",
-        voiceAdded: "Текст добавлен с голоса. Проверьте поле выше.",
-        voiceUnsupported: "Ваш браузер не поддерживает голосовой ввод (используйте Chrome или введите вручную).",
-        voiceError: "Не удалось распознать речь ({err}). Попробуйте ещё раз или введите вручную.",
-        mechLabel: "Или добавьте фото списка от мастера (листок / распечатка)",
-        mechHint: "Сфотографируйте список от мастера — попробуем распознать текст и прикрепим фото к заявке.",
-        mechScanning: "Распознаю текст со списка от мастера...",
-        mechOcrOk: "Фото добавлено! Текст распознан — нажмите кнопку ниже, чтобы вставить его в поле.",
-        mechOcrEmpty: "Фото добавлено! Рукописный текст не распознался, но само фото прикреплено к заявке.",
-        mechOcrErr: "Фото добавлено, но распознавание не сработало. Само фото прикреплено к заявке.",
-        insertMechTextBtn: "Вставить распознанный текст в поле выше",
-        clearPhotoBtn: "Удалить фото",
-        partsErr: "Укажите запчасти текстом, надиктуйте голосом или прикрепите фото списка от мастера.",
+        voiceBtn: "🎤 Надиктовать голосом",
+        voiceListening: "🎙️ Слушаю... говорите",
+        voiceStopped: "Голосовой ввод завершён.",
+        voiceUnsupported: "Ваш браузер не поддерживает распознавание речи.",
+        mechOcrLabel: "Фото списка от мастера / дефектовки (необязательно)",
+        mechOcrHint: "Можно прикрепить фото списка от мастера — мы распознаем текст и прикрепим фото к заявке.",
+        mechOcrScanning: "Распознаю текст со снимка списка...",
+        mechOcrSuccess: "Текст распознан! Вы можете вставить его в поле ниже.",
+        mechOcrEmpty: "Текст не удалось чётко распознать, но фото прикреплено к заявке.",
+        mechOcrFail: "Ошибка OCR, но файл сохранён для отправки.",
+        insertMechBtn: "Вставить распознанный текст в поле",
+        clearMechBtn: "Удалить фото",
+        partsErr: "Укажите нужные детали или прикрепите фото списка от мастера.",
         backBtn: "Назад",
         nextContactBtn: "Далее: контакт для связи",
         nameLabel: "Шаг 3: Как к вам обращаться?",
@@ -540,9 +536,9 @@
         phoneErr: "Укажите телефон или мессенджер, чтобы Татьяна могла с вами связаться.",
         sendBotBtn: "Отправить в чат Татьяне (Бот)",
         openTgBtn: "Открыть Telegram с текстом",
-        tgMissingCfg: "Bot API не настроен — нажмите «Открыть Telegram с текстом» (если прикрепили фото, добавьте его в чате).",
+        tgMissingCfg: "Bot API не настроен — нажмите «Открыть Telegram с текстом» или пропишите TELEGRAM_CONFIG в коде.",
         tgSentOk: "Заявка отправлена в чат Татьяны в Telegram!",
-        tgSentPhotoOk: "Заявка и фото списка от мастера отправлены в чат Татьяны!",
+        tgSentOkWithPhoto: "Заявка и фото списка отправлены в Telegram!",
         tgSentErr: "Ошибка отправки через Bot API. Нажмите «Открыть Telegram с текстом».",
         servicesTitle: "Услуги и ассортимент",
         srv1: "Подбор оригинальных запчастей и аналогов по VIN-коду",
@@ -557,14 +553,16 @@
         phoneLabel: "Телефон:",
         areaLabel: "Зона обслуживания:",
         areaVal: "Вроцлав, Польша",
+        mapsBtn: "Открыть в Google Картах",
+        botNoteLabel: "Примечание:",
+        botNoteVal: "Сообщения и прикреплённые фото отправляются напрямую в Telegram магазина.",
         msgTitle: "🚗 Новая заявка по VIN (AUTOPLOTPL)",
         msgVin: "VIN",
         msgParts: "Детали",
-        msgPartsFromPhoto: "(по прикреплённому фото списка от мастера)",
-        msgPhotoAttached: "Фото списка: Прикреплено ({name})",
         msgType: "Вариант",
         msgName: "Клиент",
-        msgContact: "Контакт"
+        msgContact: "Контакт",
+        msgAttachedPhoto: "Прикреплено фото списка от мастера: ДА"
       },
       uk: {
         title: "AUTOPLOTPL — Магазин автозапчастин у Вроцлаві",
@@ -596,22 +594,19 @@
         optOem: "Лише оригінал (OEM)",
         optAftermarket: "Замінник (Aftermarket)",
         partsLabel: "Що саме потрібно підібрати?",
-        partsPlaceholder: "напр. передні гальмівні колодки, масляний фільтр, стійка стабілізатора...",
-        voiceStartBtn: "🎤 Надиктувати голосом",
-        voiceStopBtn: "⏹ Зупинити запис",
-        voiceListening: "Слухаю... Продиктуйте список запчастин.",
-        voiceAdded: "Текст додано з голосу. Перевірте поле вище.",
-        voiceUnsupported: "Ваш браузер не підтримує голосове введення (використайте Chrome або введіть вручну).",
-        voiceError: "Не вдалося розпізнати мовлення ({err}). Спробуйте ще раз або введіть вручну.",
-        mechLabel: "Або додайте фото списку від майстра (аркуш / роздруківка)",
-        mechHint: "Зробіть фото списку від майстра — спробуємо розпізнати текст і додамо фото до заявки.",
-        mechScanning: "Розпізнаю текст зі списку від майстра...",
-        mechOcrOk: "Фото додано! Текст розпізнано — натисніть кнопку нижче, щоб вставити його в поле.",
-        mechOcrEmpty: "Фото додано! Рукописний текст не розпізнався, але саме фото прикріплено до заявки.",
-        mechOcrErr: "Фото додано, але розпізнавання не спрацювало. Саме фото прикріплено до заявки.",
-        insertMechTextBtn: "Вставити розпізнаний текст у поле вище",
-        clearPhotoBtn: "Видалити фото",
-        partsErr: "Вкажіть запчастини текстом, надиктуйте голосом або додайте фото списку від майстра.",
+        voiceBtn: "🎤 Надиктувати голосом",
+        voiceListening: "🎙️ Слухаю... говоріть",
+        voiceStopped: "Голосовий ввід завершено.",
+        voiceUnsupported: "Ваш браузер не підтримує розпізнавання голосу.",
+        mechOcrLabel: "Фото списку від майстра / дефектовки (необов'язково)",
+        mechOcrHint: "Можна завантажити фото аркуша від майстра — ми розпізнаємо текст і додамо фото до заявки.",
+        mechOcrScanning: "Розпізнаю текст з аркуша...",
+        mechOcrSuccess: "Текст розпізнано! Ви можете вставити його у поле.",
+        mechOcrEmpty: "Не вдалося розпізнати текст, але фото збережено для відправки.",
+        mechOcrFail: "Помилка OCR, але файл прикріплено до заявки.",
+        insertMechBtn: "Вставити розпізнаний текст у поле",
+        clearMechBtn: "Видалити фото",
+        partsErr: "Вкажіть назву деталі або додайте фото списку від майстра.",
         backBtn: "Назад",
         nextContactBtn: "Далі: контакт для зв'язку",
         nameLabel: "Крок 3: Як до вас звертатися?",
@@ -619,9 +614,9 @@
         phoneErr: "Вкажіть телефон або контакт, щоб Тетяна могла зв'язатися з вами.",
         sendBotBtn: "Надіслати в чат Тетяні (Бот)",
         openTgBtn: "Відкрити Telegram з текстом",
-        tgMissingCfg: "Bot API не налаштовано — натисніть «Відкрити Telegram з текстом» (якщо додали фото, прикріпіть його в чаті).",
+        tgMissingCfg: "Bot API не налаштовано — натисніть «Відкрити Telegram з текстом» або заповніть TELEGRAM_CONFIG у коді.",
         tgSentOk: "Заявку надіслано до чату Тетяни в Telegram!",
-        tgSentPhotoOk: "Заявку та фото списку від майстра надіслано до чату Тетяни!",
+        tgSentOkWithPhoto: "Заявку та фото списку надіслано до Telegram!",
         tgSentErr: "Не вдалося надіслати через Bot API. Натисніть «Відкрити Telegram з текстом».",
         servicesTitle: "Послуги та асортимент",
         srv1: "Підбір оригінальних запчастин і замінників за VIN-кодом",
@@ -636,19 +631,18 @@
         phoneLabel: "Телефон:",
         areaLabel: "Зона обслуговування:",
         areaVal: "Вроцлав, Польща",
+        mapsBtn: "Відкрити в Google Картах",
+        botNoteLabel: "Примітка:",
+        botNoteVal: "Повідомлення та прикріплені фото надсилаються безпосередньо в Telegram магазину.",
         msgTitle: "🚗 Нова заявка за VIN (AUTOPLOTPL)",
         msgVin: "VIN",
         msgParts: "Деталі",
-        msgPartsFromPhoto: "(за прикріпленим фото списку від майстра)",
-        msgPhotoAttached: "Фото списку: Прикріплено ({name})",
         msgType: "Варіант",
         msgName: "Клієнт",
-        msgContact: "Контакт"
+        msgContact: "Контакт",
+        msgAttachedPhoto: "Додано фото списку від майстра: ТАК"
       }
     };
-
-    const SPEECH_LOCALES = { pl: "pl-PL", ru: "ru-RU", uk: "uk-UA" };
-    const OCR_LANGS = { pl: "pol", ru: "rus", uk: "ukr" };
 
     const TRANSLITERATION_MAP = {
       A:1, B:2, C:3, D:4, E:5, F:6, G:7, H:8,
@@ -703,9 +697,9 @@
     let currentLang = "pl";
     let vinMeta = { vin: "", wmi: "", year: "" };
     let mechanicPhotoFile = null;
-    let mechanicRecognizedText = "";
-    let recognition = null;
-    let isRecording = false;
+    let recognizedMechanicText = "";
+    let speechRecognizer = null;
+    let isRecordingVoice = false;
 
     function setLanguage(lang) {
       currentLang = lang;
@@ -716,10 +710,6 @@
         const key = el.getAttribute("data-i18n");
         if (d[key]) el.textContent = d[key];
       });
-      document.getElementById("partsInput").placeholder = d.partsPlaceholder;
-      if (isRecording) {
-        document.getElementById("voiceDictateBtn").textContent = d.voiceStopBtn;
-      }
       document.querySelectorAll(".lang-btn").forEach((b) => {
         b.classList.toggle("active", b.getAttribute("data-lang") === lang);
       });
@@ -804,68 +794,68 @@
       goToStep(2);
     });
 
-    // Voice dictation (Web Speech API)
-    const voiceBtn = document.getElementById("voiceDictateBtn");
+    document.getElementById("backToVinBtn").addEventListener("click", () => goToStep(1));
+
+    const voiceDictateBtn = document.getElementById("voiceDictateBtn");
     const voiceStatus = document.getElementById("voiceStatus");
     const partsInput = document.getElementById("partsInput");
 
-    voiceBtn.addEventListener("click", () => {
-      const d = TRANSLATIONS[currentLang];
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) {
-        voiceStatus.className = "status-msg status-warn";
-        voiceStatus.textContent = d.voiceUnsupported;
-        return;
-      }
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRec) {
+      speechRecognizer = new SpeechRec();
+      speechRecognizer.continuous = false;
+      speechRecognizer.interimResults = false;
 
-      if (isRecording && recognition) {
-        recognition.stop();
-        return;
-      }
-
-      recognition = new SpeechRecognition();
-      recognition.lang = SPEECH_LOCALES[currentLang] || "pl-PL";
-      recognition.interimResults = false;
-      recognition.maxAlternatives = 1;
-
-      recognition.onstart = () => {
-        isRecording = true;
-        voiceBtn.classList.add("recording");
-        voiceBtn.textContent = d.voiceStopBtn;
+      speechRecognizer.onstart = () => {
+        isRecordingVoice = true;
+        voiceDictateBtn.classList.add("recording");
+        const d = TRANSLATIONS[currentLang];
         voiceStatus.className = "status-msg status-warn";
         voiceStatus.textContent = d.voiceListening;
       };
 
-      recognition.onresult = (event) => {
-        const transcript = (event.results[0] && event.results[0][0] && event.results[0][0].transcript || "").trim();
+      speechRecognizer.onresult = (evt) => {
+        const transcript = evt.results[0] && evt.results[0][0] && evt.results[0][0].transcript;
         if (transcript) {
-          const cur = partsInput.value.trim();
-          partsInput.value = cur ? cur + ", " + transcript : transcript;
-          voiceStatus.className = "status-msg status-ok";
-          voiceStatus.textContent = d.voiceAdded;
+          partsInput.value = partsInput.value ? `${partsInput.value}, ${transcript}` : transcript;
           updateSummaryPreview();
         }
       };
 
-      recognition.onerror = (event) => {
+      speechRecognizer.onerror = () => {
+        isRecordingVoice = false;
+        voiceDictateBtn.classList.remove("recording");
         voiceStatus.className = "status-msg status-err";
-        voiceStatus.textContent = d.voiceError.replace("{err}", event.error || "error");
+        voiceStatus.textContent = TRANSLATIONS[currentLang].voiceStopped;
       };
 
-      recognition.onend = () => {
-        isRecording = false;
-        voiceBtn.classList.remove("recording");
-        voiceBtn.textContent = TRANSLATIONS[currentLang].voiceStartBtn;
+      speechRecognizer.onend = () => {
+        isRecordingVoice = false;
+        voiceDictateBtn.classList.remove("recording");
+        voiceStatus.className = "status-msg status-ok";
+        voiceStatus.textContent = TRANSLATIONS[currentLang].voiceStopped;
       };
 
-      recognition.start();
-    });
+      voiceDictateBtn.addEventListener("click", () => {
+        if (isRecordingVoice) {
+          speechRecognizer.stop();
+          return;
+        }
+        const langMap = { pl: "pl-PL", ru: "ru-RU", uk: "uk-UA" };
+        speechRecognizer.lang = langMap[currentLang] || "pl-PL";
+        speechRecognizer.start();
+      });
+    } else {
+      voiceDictateBtn.addEventListener("click", () => {
+        voiceStatus.className = "status-msg status-warn";
+        voiceStatus.textContent = TRANSLATIONS[currentLang].voiceUnsupported;
+      });
+    }
 
-    // Mechanic's list photo + OCR
     const mechanicPhotoInput = document.getElementById("mechanicPhotoInput");
     const mechanicPreview = document.getElementById("mechanicPreview");
     const mechOcrStatus = document.getElementById("mechOcrStatus");
-    const mechActionsRow = document.getElementById("mechActionsRow");
+    const mechOcrBtnRow = document.getElementById("mechOcrBtnRow");
     const insertMechTextBtn = document.getElementById("insertMechTextBtn");
     const clearMechanicPhotoBtn = document.getElementById("clearMechanicPhotoBtn");
 
@@ -873,64 +863,52 @@
       const file = e.target.files && e.target.files[0];
       const d = TRANSLATIONS[currentLang];
       if (!file) return;
-
       mechanicPhotoFile = file;
-      mechanicRecognizedText = "";
+      recognizedMechanicText = "";
       mechanicPreview.src = URL.createObjectURL(file);
       mechanicPreview.style.display = "block";
-      mechActionsRow.style.display = "flex";
-      insertMechTextBtn.style.display = "none";
-
+      mechOcrBtnRow.style.display = "flex";
       mechOcrStatus.className = "status-msg status-warn";
-      mechOcrStatus.textContent = d.mechScanning;
+      mechOcrStatus.textContent = d.mechOcrScanning;
       updateSummaryPreview();
 
       try {
         if (!window.Tesseract) throw new Error("Tesseract unavailable");
-        const ocrLang = OCR_LANGS[currentLang] || "pol";
-        const { data } = await window.Tesseract.recognize(file, ocrLang);
-        const cleanedLines = (data && data.text || "")
-          .split("\n")
-          .map((line) => line.trim())
-          .filter((line) => line.length >= 2)
-          .join("\n");
-
-        if (cleanedLines) {
-          mechanicRecognizedText = cleanedLines;
-          insertMechTextBtn.style.display = "inline-flex";
+        const ocrLangMap = { pl: "pol", ru: "rus", uk: "ukr" };
+        const langCode = ocrLangMap[currentLang] || "pol";
+        const { data } = await window.Tesseract.recognize(file, langCode);
+        const text = (data && data.text ? data.text.trim() : "");
+        if (text) {
+          recognizedMechanicText = text;
           mechOcrStatus.className = "status-msg status-ok";
-          mechOcrStatus.textContent = d.mechOcrOk;
+          mechOcrStatus.textContent = d.mechOcrSuccess;
         } else {
-          mechOcrStatus.className = "status-msg status-ok";
+          mechOcrStatus.className = "status-msg status-warn";
           mechOcrStatus.textContent = d.mechOcrEmpty;
         }
       } catch (_) {
         mechOcrStatus.className = "status-msg status-warn";
-        mechOcrStatus.textContent = d.mechOcrErr;
+        mechOcrStatus.textContent = d.mechOcrFail;
       }
     });
 
     insertMechTextBtn.addEventListener("click", () => {
-      if (!mechanicRecognizedText) return;
-      const cur = partsInput.value.trim();
-      partsInput.value = cur ? cur + "\n" + mechanicRecognizedText : mechanicRecognizedText;
-      updateSummaryPreview();
+      if (recognizedMechanicText) {
+        partsInput.value = partsInput.value ? `${partsInput.value}\n${recognizedMechanicText}` : recognizedMechanicText;
+        updateSummaryPreview();
+      }
     });
 
     clearMechanicPhotoBtn.addEventListener("click", () => {
-      const d = TRANSLATIONS[currentLang];
       mechanicPhotoFile = null;
-      mechanicRecognizedText = "";
+      recognizedMechanicText = "";
       mechanicPhotoInput.value = "";
-      mechanicPreview.src = "";
       mechanicPreview.style.display = "none";
-      mechActionsRow.style.display = "none";
+      mechOcrBtnRow.style.display = "none";
       mechOcrStatus.className = "status-msg status-warn";
-      mechOcrStatus.textContent = d.mechHint;
+      mechOcrStatus.textContent = TRANSLATIONS[currentLang].mechOcrHint;
       updateSummaryPreview();
     });
-
-    document.getElementById("backToVinBtn").addEventListener("click", () => goToStep(1));
 
     document.getElementById("toContactBtn").addEventListener("click", () => {
       const d = TRANSLATIONS[currentLang];
@@ -951,11 +929,11 @@
       const d = TRANSLATIONS[currentLang];
       const partSelect = document.getElementById("partType");
       const optionText = partSelect.options[partSelect.selectedIndex].textContent;
-      const parts = partsInput.value.trim() || (mechanicPhotoFile ? d.msgPartsFromPhoto : "-");
+      const parts = document.getElementById("partsInput").value.trim() || (mechanicPhotoFile ? "(Załączono zdjęcie listy / фото списка)" : "-");
       const name = document.getElementById("clientName").value.trim() || "-";
       const phone = document.getElementById("clientPhone").value.trim() || "-";
 
-      const lines = [
+      const rows = [
         d.msgTitle,
         `${d.msgVin}: ${vinMeta.vin || vinInput.value.trim()} (${vinMeta.wmi || "-"}, ${vinMeta.year || "-"})`,
         `${d.msgParts}: ${parts}`,
@@ -964,9 +942,9 @@
         `${d.msgContact}: ${phone}`
       ];
       if (mechanicPhotoFile) {
-        lines.push(d.msgPhotoAttached.replace("{name}", mechanicPhotoFile.name));
+        rows.push(d.msgAttachedPhoto);
       }
-      return lines.join("\n");
+      return rows.join("\n");
     }
 
     function updateSummaryPreview() {
@@ -1002,29 +980,29 @@
       }
 
       try {
-        const msgText = buildTelegramMessage();
-        const resp = await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendMessage`, {
+        const fullMessage = buildTelegramMessage();
+        const textResp = await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendMessage`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             chat_id: TELEGRAM_CONFIG.chatId,
-            text: msgText
+            text: fullMessage
           })
         });
-        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        if (!textResp.ok) throw new Error("sendMessage failed");
 
         if (mechanicPhotoFile) {
           const formData = new FormData();
           formData.append("chat_id", TELEGRAM_CONFIG.chatId);
-          formData.append("photo", mechanicPhotoFile, mechanicPhotoFile.name);
-          formData.append("caption", `${d.msgVin}: ${vinMeta.vin || vinInput.value.trim()} | ${d.msgContact}: ${phone}`);
+          formData.append("photo", mechanicPhotoFile);
+          formData.append("caption", `${d.msgTitle} — lista od mechanika (${vinMeta.vin || vinInput.value.trim()})`);
           const photoResp = await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendPhoto`, {
             method: "POST",
             body: formData
           });
-          if (!photoResp.ok) throw new Error("Photo HTTP " + photoResp.status);
+          if (!photoResp.ok) throw new Error("sendPhoto failed");
           tgResultStatus.className = "status-msg status-ok";
-          tgResultStatus.textContent = d.tgSentPhotoOk;
+          tgResultStatus.textContent = d.tgSentOkWithPhoto;
         } else {
           tgResultStatus.className = "status-msg status-ok";
           tgResultStatus.textContent = d.tgSentOk;
