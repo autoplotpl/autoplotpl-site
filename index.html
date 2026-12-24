@@ -7,243 +7,51 @@
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f1f3f4;
-      color: #202124;
-      line-height: 1.5;
-    }
-    header {
-      background: #ffffff;
-      border-bottom: 1px solid #dadce0;
-      padding: 16px 24px;
-    }
-    .container {
-      max-width: 940px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-    .header-inner {
-      max-width: 940px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .brand {
-      font-size: 22px;
-      font-weight: bold;
-      letter-spacing: 0.5px;
-      color: #1a73e8;
-    }
-    .sub {
-      font-size: 13px;
-      color: #5f6368;
-    }
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-    .lang-switch {
-      display: inline-flex;
-      border: 1px solid #dadce0;
-      border-radius: 4px;
-      overflow: hidden;
-      background: #ffffff;
-    }
-    .lang-btn {
-      border: none;
-      background: transparent;
-      padding: 7px 11px;
-      font-size: 12px;
-      font-weight: bold;
-      cursor: pointer;
-      color: #202124;
-    }
-    .lang-btn.active {
-      background: #1a73e8;
-      color: #ffffff;
-    }
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-    .btn {
-      display: inline-block;
-      padding: 10px 16px;
-      border-radius: 4px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: bold;
-      border: none;
-      cursor: pointer;
-    }
-    .btn-sm {
-      padding: 6px 12px;
-      font-size: 12px;
-    }
-    .btn-primary {
-      background: #1a73e8;
-      color: #ffffff;
-    }
-    .btn-primary:disabled {
-      background: #9aa0a6;
-      cursor: not-allowed;
-    }
-    .btn-secondary {
-      background: #ffffff;
-      color: #1a73e8;
-      border: 1px solid #dadce0;
-    }
-    .btn-voice {
-      background: #f1f3f4;
-      color: #202124;
-      border: 1px solid #dadce0;
-    }
-    .btn-voice.recording {
-      background: #ea4335;
-      color: #ffffff;
-      border-color: #d93025;
-      animation: pulseRecord 1.2s infinite;
-    }
-    @keyframes pulseRecord {
-      0% { opacity: 1; }
-      50% { opacity: 0.65; }
-      100% { opacity: 1; }
-    }
-    .card {
-      background: #ffffff;
-      border: 1px solid #dadce0;
-      border-radius: 8px;
-      padding: 20px 24px;
-      margin-top: 20px;
-    }
+    body { font-family: Arial, Helvetica, sans-serif; background: #f1f3f4; color: #202124; line-height: 1.5; }
+    header { background: #ffffff; border-bottom: 1px solid #dadce0; padding: 16px 24px; }
+    .container { max-width: 940px; margin: 0 auto; padding: 0 16px; }
+    .header-inner { max-width: 940px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { font-size: 22px; font-weight: bold; letter-spacing: 0.5px; color: #1a73e8; }
+    .sub { font-size: 13px; color: #5f6368; }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .lang-switch { display: inline-flex; border: 1px solid #dadce0; border-radius: 4px; overflow: hidden; background: #ffffff; }
+    .lang-btn { border: none; background: transparent; padding: 7px 11px; font-size: 12px; font-weight: bold; cursor: pointer; color: #202124; }
+    .lang-btn.active { background: #1a73e8; color: #ffffff; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 4px; text-decoration: none; font-size: 14px; font-weight: bold; border: none; cursor: pointer; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; }
+    .btn-primary { background: #1a73e8; color: #ffffff; }
+    .btn-secondary { background: #ffffff; color: #1a73e8; border: 1px solid #dadce0; }
+    .btn-voice { background: #f1f3f4; color: #202124; border: 1px solid #dadce0; }
+    .btn-voice.recording { background: #ea4335; color: #ffffff; border-color: #d93025; }
+    .card { background: #ffffff; border: 1px solid #dadce0; border-radius: 8px; padding: 20px 24px; margin-top: 20px; }
     h1 { font-size: 25px; margin-bottom: 8px; }
-    h2 {
-      font-size: 18px;
-      margin-bottom: 12px;
-      color: #202124;
-      border-bottom: 1px solid #e8eaed;
-      padding-bottom: 8px;
-    }
-    .steps {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-    .step-pill {
-      padding: 5px 12px;
-      border-radius: 16px;
-      font-size: 12px;
-      font-weight: bold;
-      background: #e8eaed;
-      color: #5f6368;
-    }
-    .step-pill.active {
-      background: #1a73e8;
-      color: #ffffff;
-    }
-    .step-pill.done {
-      background: #e6f4ea;
-      color: #137333;
-    }
+    h2 { font-size: 18px; margin-bottom: 12px; color: #202124; border-bottom: 1px solid #e8eaed; padding-bottom: 8px; }
+    .steps { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .step-pill { padding: 5px 12px; border-radius: 16px; font-size: 12px; font-weight: bold; background: #e8eaed; color: #5f6368; }
+    .step-pill.active { background: #1a73e8; color: #ffffff; }
+    .step-pill.done { background: #e6f4ea; color: #137333; }
     .step-panel { display: none; }
     .step-panel.active { display: block; }
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: bold;
-      margin-bottom: 4px;
-      color: #3c4043;
-    }
-    .label-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-    input[type="text"], textarea, select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #dadce0;
-      border-radius: 4px;
-      font-size: 14px;
-      font-family: inherit;
-    }
-    input.vin-input {
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      font-weight: bold;
-      font-size: 16px;
-    }
-    .ocr-box {
-      margin-top: 14px;
-      padding: 14px;
-      background: #f8f9fa;
-      border: 1px dashed #dadce0;
-      border-radius: 6px;
-    }
-    .preview-img {
-      max-width: 100%;
-      max-height: 220px;
-      border-radius: 4px;
-      margin-top: 10px;
-      display: none;
-      border: 1px solid #dadce0;
-    }
-    .status-msg {
-      margin-top: 8px;
-      font-size: 13px;
-      font-weight: bold;
-    }
+    label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 4px; color: #3c4043; }
+    .label-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+    input[type="text"], textarea, select { width: 100%; padding: 10px 12px; border: 1px solid #dadce0; border-radius: 4px; font-size: 14px; font-family: inherit; }
+    input.vin-input { text-transform: uppercase; letter-spacing: 1.5px; font-weight: bold; font-size: 16px; }
+    .car-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .ocr-box { margin-top: 14px; padding: 14px; background: #f8f9fa; border: 1px dashed #dadce0; border-radius: 6px; }
+    .preview-img { max-width: 100%; max-height: 220px; border-radius: 4px; margin-top: 10px; display: none; border: 1px solid #dadce0; }
+    .status-msg { margin-top: 8px; font-size: 13px; font-weight: bold; }
     .status-ok { color: #137333; }
     .status-err { color: #c5221f; }
     .status-warn { color: #b06000; }
-    .summary-box {
-      background: #f8f9fa;
-      border: 1px solid #dadce0;
-      border-radius: 6px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      font-size: 14px;
-      white-space: pre-line;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 16px;
-      margin-top: 20px;
-    }
+    .summary-box { background: #f8f9fa; border: 1px solid #dadce0; border-radius: 6px; padding: 12px 14px; margin-bottom: 14px; font-size: 14px; white-space: pre-line; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; margin-top: 20px; }
     ul { padding-left: 18px; }
     li { margin-bottom: 6px; }
-    .hours-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-    .hours-table td {
-      padding: 6px 0;
-      border-bottom: 1px solid #f1f3f4;
-    }
-    .hours-table td:last-child {
-      text-align: right;
-      font-weight: bold;
-    }
-    footer {
-      text-align: center;
-      font-size: 13px;
-      color: #5f6368;
-      padding: 28px 16px 40px;
-    }
+    .hours-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .hours-table td { padding: 6px 0; border-bottom: 1px solid #f1f3f4; }
+    .hours-table td:last-child { text-align: right; font-weight: bold; }
+    footer { text-align: center; font-size: 13px; color: #5f6368; padding: 28px 16px 40px; }
     a { color: #1a73e8; }
   </style>
 </head>
@@ -268,9 +76,7 @@
   <main class="container">
     <section class="card">
       <h1 data-i18n="heroTitle">AUTOPLOTPL — Sklep motoryzacyjny we Wrocławiu</h1>
-      <p data-i18n="heroDesc">
-        Oferujemy oryginalne i zamienne części samochodowe na zamówienie do aut osobowych i dostawczych. Fachowa pomoc w doborze części, szybka realizacja zamówień. Zapraszamy.
-      </p>
+      <p data-i18n="heroDesc">Oferujemy oryginalne i zamienne części samochodowe na zamówienie do aut osobowych i dostawczych. Fachowa pomoc w doborze części, szybka realizacja zamówień. Zapraszamy.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="#vin-wizard" data-i18n="vinCta">Rozpocznij dobór po VIN</a>
         <a class="btn btn-secondary" href="https://www.facebook.com/profile.php?id=100083083964047" target="_blank" rel="noopener" data-i18n="fbBtn">Profil Facebook</a>
@@ -282,7 +88,7 @@
 
       <div class="steps">
         <span class="step-pill active" id="pill1" data-i18n="step1Pill">1. Weryfikacja VIN</span>
-        <span class="step-pill" id="pill2" data-i18n="step2Pill">2. Jakie części</span>
+        <span class="step-pill" id="pill2" data-i18n="step2Pill">2. Auto i części</span>
         <span class="step-pill" id="pill3" data-i18n="step3Pill">3. Kontakt i Telegram</span>
       </div>
 
@@ -290,9 +96,7 @@
         <div class="ocr-box">
           <label for="docPhotoInput" data-i18n="ocrLabel">Zrób lub wybierz zdjęcie dowodu rejestracyjnego (VIN)</label>
           <input id="docPhotoInput" type="file" accept="image/*" capture="environment" />
-          <div class="status-msg status-warn" id="ocrStatus" data-i18n="ocrHint">
-            Możesz zrobić zdjęcie dowodu rejestracyjnego — postaramy się automatycznie odczytać numer VIN.
-          </div>
+          <div class="status-msg status-warn" id="ocrStatus" data-i18n="ocrHint">Możesz zrobić zdjęcie dowodu rejestracyjnego — postaramy się automatycznie odczytać numer VIN.</div>
           <img id="docPreview" class="preview-img" alt="Podgląd dowodu rejestracyjnego" />
         </div>
 
@@ -309,6 +113,30 @@
 
       <div class="step-panel" id="panel2">
         <div id="vinBadge" class="summary-box"></div>
+
+        <div class="car-grid">
+          <div>
+            <label for="carBrand" data-i18n="brandLabel">Marka (opcjonalnie)</label>
+            <input id="carBrand" type="text" placeholder="np. BMW, Mazda" />
+          </div>
+          <div>
+            <label for="carModel" data-i18n="modelLabel">Model (opcjonalnie)</label>
+            <input id="carModel" type="text" placeholder="np. E90, CX-5" />
+          </div>
+          <div>
+            <label for="carYear" data-i18n="yearLabel">Rocznik (opcjonalnie)</label>
+            <input id="carYear" type="text" placeholder="np. 2013" />
+          </div>
+          <div>
+            <label for="carEngine" data-i18n="engineLabel">Silnik (opcjonalnie)</label>
+            <input id="carEngine" type="text" placeholder="np. 2.2 Diesel" />
+          </div>
+          <div>
+            <label for="carPlate" data-i18n="plateLabel">Nr rej. (opcjonalnie)</label>
+            <input id="carPlate" type="text" placeholder="np. DW 9R927" />
+          </div>
+        </div>
+
         <label for="partType" data-i18n="partTypeLabel">Krok 2: Preferencja części</label>
         <select id="partType" style="margin-bottom: 12px;">
           <option value="any" data-i18n="optAny">Oryginał lub zamiennik (dobierzemy)</option>
@@ -320,13 +148,13 @@
           <label for="partsInput" style="margin-bottom:0;" data-i18n="partsLabel">Co dokładnie jest potrzebne?</label>
           <button type="button" id="voiceDictateBtn" class="btn btn-sm btn-voice" data-i18n="voiceBtn">🎤 Podyktuj głosowo</button>
         </div>
-        <textarea id="partsInput" rows="3" placeholder="np. klocki hamulcowe przód, filtr oleju, łącznik stabilizatora..."></textarea>
+        <textarea id="partsInput" rows="3" placeholder="np. klocki hamulcowe przód, filtr oleju..."></textarea>
         <div id="voiceStatus" class="status-msg"></div>
 
         <div class="ocr-box" style="margin-top: 12px;">
           <label for="mechanicPhotoInput" data-i18n="mechOcrLabel">Zdjęcie listy od mechanika / wyceny (opcjonalnie)</label>
           <input id="mechanicPhotoInput" type="file" accept="image/*" capture="environment" />
-          <div class="status-msg status-warn" id="mechOcrStatus" data-i18n="mechOcrHint">Możesz załączyć zdjęcie kartki od mechanika lub wyceny — odczytamy tekst i przekażemy zdjęcie.</div>
+          <div class="status-msg status-warn" id="mechOcrStatus" data-i18n="mechOcrHint">Możesz załączyć zdjęcie kartki od mechanika lub wyceny.</div>
           <img id="mechanicPreview" class="preview-img" alt="Podgląd listy od mechanika" />
           <div class="btn-row" id="mechOcrBtnRow" style="display:none; margin-top:8px;">
             <button type="button" id="insertMechTextBtn" class="btn btn-sm btn-secondary" data-i18n="insertMechBtn">Wstaw odczytany tekst do listy</button>
@@ -370,7 +198,6 @@
           <li data-i18n="srv4">Szybka realizacja zamówień we Wrocławiu</li>
         </ul>
       </section>
-
       <section class="card">
         <h2 data-i18n="hoursTitle">Godziny otwarcia</h2>
         <table class="hours-table">
@@ -397,328 +224,161 @@
     </section>
   </main>
 
-  <footer>
-    AUTOPLOTPL • Wrocław, Polska
-  </footer>
+  <footer>AUTOPLOTPL • Wrocław, Polska</footer>
 
   <script>
+    // Рекомендуется указывать URL вашего Cloudflare Worker / прокси, чтобы не светить токен в GitHub.
     const TELEGRAM_CONFIG = {
-      botToken: "9219513730:AAFZigwdwlC0syE1pNBI86R1i7wHuyXOhNI",
+      proxyUrl: "",
+      botToken: "",
       chatId: "-5324238685"
+    };
+
+    const WMI_BRANDS = {
+      WBA: "BMW", WBS: "BMW M", WF0: "Ford", JMZ: "Mazda", TMB: "Skoda",
+      WVW: "Volkswagen", WAU: "Audi", WDB: "Mercedes-Benz", VF1: "Renault",
+      VF3: "Peugeot", ZFA: "Fiat", YV1: "Volvo", KMH: "Hyundai", KNA: "Kia"
     };
 
     const TRANSLATIONS = {
       pl: {
-        title: "AUTOPLOTPL — Sklep motoryzacyjny we Wrocławiu",
-        headerSub: "Części samochodowe • Wrocław, ul. Partynicka 62/2",
-        callBtn: "Zadzwoń: +48 793 942 455",
-        heroTitle: "AUTOPLOTPL — Sklep motoryzacyjny we Wrocławiu",
+        title: "AUTOPLOTPL — Sklep motoryzacyjny we Wrocławiu", headerSub: "Części samochodowe • Wrocław, ul. Partynicka 62/2",
+        callBtn: "Zadzwoń: +48 793 942 455", heroTitle: "AUTOPLOTPL — Sklep motoryzacyjny we Wrocławiu",
         heroDesc: "Oferujemy oryginalne i zamienne części samochodowe na zamówienie do aut osobowych i dostawczych. Fachowa pomoc w doborze części, szybka realizacja zamówień. Zapraszamy.",
-        vinCta: "Rozpocznij dobór po VIN",
-        fbBtn: "Profil Facebook",
-        wizTitle: "Dobór części po numerze VIN — krok po kroku",
-        step1Pill: "1. Weryfikacja VIN",
-        step2Pill: "2. Jakie części",
-        step3Pill: "3. Kontakt i Telegram",
-        ocrLabel: "Zrób lub wybierz zdjęcie dowodu rejestracyjnego (VIN)",
-        ocrHint: "Możesz zrobić zdjęcie dowodu rejestracyjnego — postaramy się automatycznie odczytać numer VIN.",
-        ocrScanning: "Odczytuję VIN ze zdjęcia...",
-        ocrFound: "Znaleziono potencjalny VIN: {vin}. Sprawdź go i kliknij «Sprawdź VIN».",
-        ocrNotFound: "Nie udało się wyraźnie odczytać 17-znakowego VIN ze zdjęcia. Wpisz lub popraw go ręcznie.",
-        ocrError: "Błąd odczytu zdjęcia. Wpisz VIN ręcznie.",
-        vinLabel: "Krok 1: Numer VIN (17 znaków)",
-        vinPrompt: "Wprowadź 17 znaków (bez liter I, O, Q) lub użyj zdjęcia powyżej.",
-        checkVinBtn: "Sprawdź VIN i przejdź dalej",
-        vinErrLen: "VIN musi mieć dokładnie 17 znaków (teraz: {n}/17).",
-        vinErrCheck: "Niepoprawna cyfra kontrolna VIN (9. znak) — sprawdź dokładnie numer.",
-        vinOk: "VIN zweryfikowany! WMI (producent): {wmi} • Rok modelowy: {year}.",
-        vinConfirmedBadge: "Sprawdzony VIN: {vin} ({wmi}, rok: {year})",
-        partTypeLabel: "Krok 2: Preferencja części",
-        optAny: "Oryginał lub zamiennik (dobierzemy)",
-        optOem: "Tylko oryginał (OEM)",
-        optAftermarket: "Zamiennik (Aftermarket)",
-        partsLabel: "Co dokładnie jest potrzebne?",
-        voiceBtn: "🎤 Podyktuj głosowo",
-        voiceListening: "🎙️ Słucham... mów teraz",
-        voiceStopped: "Zakończono nasłuch.",
-        voiceUnsupported: "Twoja przeglądarka nie obsługuje rozpoznawania mowy.",
-        mechOcrLabel: "Zdjęcie listy od mechanika / wyceny (opcjonalnie)",
-        mechOcrHint: "Możesz załączyć zdjęcie kartki od mechanika lub wyceny — odczytamy tekst i przekażemy zdjęcie.",
-        mechOcrScanning: "Odczytuję tekst ze zdjęcia listy...",
-        mechOcrSuccess: "Tekst odczytany! Możesz go wstawić poniżej.",
-        mechOcrEmpty: "Nie udało się rozpoznać tekstu, ale zdjęcie zostało dołączone do zgłoszenia.",
-        mechOcrFail: "Błąd OCR zdjęcia, ale plik pozostaje załączony.",
-        insertMechBtn: "Wstaw odczytany tekst do listy",
-        clearMechBtn: "Usuń zdjęcie",
-        partsErr: "Wpisz nazwę części lub załącz zdjęcie listy od mechanika.",
-        backBtn: "Wróć",
-        nextContactBtn: "Dalej: kontakt do oddzwonienia",
-        nameLabel: "Krok 3: Jak się do Ciebie zwracać?",
-        phoneReqLabel: "Twój telefon / WhatsApp / Telegram (wymagane)",
-        phoneErr: "Podaj numer telefonu lub kontakt, żeby Tatiana mogła odpowiedzieć.",
-        sendBotBtn: "Wyślij do czatu Tatiany (Bot)",
-        openTgBtn: "Otwórz Telegram z treścią",
-        tgMissingCfg: "Brak konfiguracji Bot API — użyj przycisku «Otwórz Telegram z treścią» lub uzupełnij TELEGRAM_CONFIG w kodzie.",
-        tgSentOk: "Zapytanie zostało wysłane do czatu Tatiany w Telegramie!",
-        tgSentOkWithPhoto: "Zapytanie oraz zdjęcie listy wysłane do Telegrama!",
-        tgSentErr: "Nie udało się wysłać przez Bot API. Użyj przycisku «Otwórz Telegram z treścią».",
-        servicesTitle: "Oferta i usługi",
-        srv1: "Dobór części oryginalnych i zamienników po numerze VIN",
-        srv2: "Części do samochodów osobowych i dostawczych",
-        srv3: "Oleje, płyny eksploatacyjne, filtry, żarówki, płyny do spryskiwaczy",
-        srv4: "Szybka realizacja zamówień we Wrocławiu",
-        hoursTitle: "Godziny otwarcia",
-        mon: "Poniedziałek", tue: "Wtorek", wed: "Środa", thu: "Czwartek", fri: "Piątek", sat: "Sobota", sun: "Niedziela",
-        closed: "Nieczynne",
-        contactTitle: "Kontakt i lokalizacja",
-        addrLabel: "Adres:",
-        phoneLabel: "Telefon:",
-        areaLabel: "Obszar działania:",
-        areaVal: "Wrocław, Polska",
-        mapsBtn: "Otwórz w Google Maps",
-        botNoteLabel: "Uwaga:",
-        botNoteVal: "Wiadomości i zdjęcia z formularza trafiają bezpośrednio do Telegrama sklepu.",
-        msgTitle: "🚗 Nowe zapytanie VIN (AUTOPLOTPL)",
-        msgVin: "VIN",
-        msgParts: "Części",
-        msgType: "Opcja",
-        msgName: "Klient",
-        msgContact: "Kontakt",
-        msgAttachedPhoto: "Załączono zdjęcie listy od mechanika: TAK"
+        vinCta: "Rozpocznij dobór po VIN", fbBtn: "Profil Facebook", wizTitle: "Dobór części po numerze VIN — krok po kroku",
+        step1Pill: "1. Weryfikacja VIN", step2Pill: "2. Auto i części", step3Pill: "3. Kontakt i Telegram",
+        ocrLabel: "Zrób lub wybierz zdjęcie dowodu rejestracyjnego (VIN)", ocrHint: "Możesz zrobić zdjęcie dowodu rejestracyjnego — postaramy się automatycznie odczytać numer VIN.",
+        ocrScanning: "Odczytuję VIN ze zdjęcia...", ocrFound: "Znaleziono VIN: {vin}. Kliknij «Sprawdź VIN».",
+        ocrNotFound: "Nie udało się odczytać 17-znakowego VIN. Wpisz go ręcznie.", ocrError: "Błąd OCR. Wpisz VIN ręcznie.",
+        vinLabel: "Krok 1: Numer VIN (17 znaków)", vinPrompt: "Wprowadź 17 znaków (bez I, O, Q) lub użyj zdjęcia powyżej.",
+        checkVinBtn: "Sprawdź VIN i przejdź dalej", vinErrLen: "VIN musi mieć 17 znaków (teraz: {n}/17).",
+        vinWarnCheck: "Uwaga: 9. znak (cyfra kontrolna) nie zgadza się — przechodzimy dalej, ale sprawdź VIN.",
+        vinOk: "VIN: {vin} • {brand} • rok: {year}.", vinConfirmedBadge: "VIN: {vin} ({brand}, rok: {year})",
+        brandLabel: "Marka (opcjonalnie)", modelLabel: "Model (opcjonalnie)", yearLabel: "Rocznik (opcjonalnie)",
+        engineLabel: "Silnik (opcjonalnie)", plateLabel: "Nr rej. (opcjonalnie)", partTypeLabel: "Krok 2: Preferencja części",
+        optAny: "Oryginał lub zamiennik (dobierzemy)", optOem: "Tylko oryginał (OEM)", optAftermarket: "Zamiennik (Aftermarket)",
+        partsLabel: "Co dokładnie jest potrzebne?", voiceBtn: "🎤 Podyktuj głosowo", voiceListening: "🎙️ Słucham...",
+        voiceStopped: "Zakończono.", voiceUnsupported: "Przeglądarka nie obsługuje mowy.",
+        mechOcrLabel: "Zdjęcie listy od mechanika (opcjonalnie)", mechOcrHint: "Możesz załączyć zdjęcie kartki od mechanika.",
+        mechOcrScanning: "Odczytuję tekst...", mechOcrSuccess: "Tekst odczytany!", mechOcrEmpty: "Zdjęcie dołączone.",
+        mechOcrFail: "Błąd OCR, zdjęcie zostaje.", insertMechBtn: "Wstaw tekst", clearMechBtn: "Usuń zdjęcie",
+        partsErr: "Wpisz części lub dodaj zdjęcie.", backBtn: "Wróć", nextContactBtn: "Dalej: kontakt",
+        nameLabel: "Krok 3: Imię", phoneReqLabel: "Telefon / WhatsApp / Telegram (wymagane)", phoneErr: "Podaj kontakt.",
+        sendBotBtn: "Wyślij do czatu Tatiany (Bot)", openTgBtn: "Otwórz Telegram z treścią",
+        tgMissingCfg: "Brak botToken/proxyUrl — użyj przycisku «Otwórz Telegram z treścią».",
+        tgSentOk: "Wysłano do Telegrama!", tgSentOkWithPhoto: "Wysłano tekst i zdjęcie!", tgSentErr: "Błąd wysyłki — użyj «Otwórz Telegram z treścią».",
+        servicesTitle: "Oferta i usługi", srv1: "Dobór części oryginalnych i zamienników po numerze VIN",
+        srv2: "Części do samochodów osobowych i dostawczych", srv3: "Oleje, płyny eksploatacyjne, filtry, żarówki, płyny do spryskiwaczy",
+        srv4: "Szybka realizacja zamówień we Wrocławiu", hoursTitle: "Godziny otwarcia",
+        mon: "Poniedziałek", tue: "Wtorek", wed: "Środa", thu: "Czwartek", fri: "Piątek", sat: "Sobota", sun: "Niedziela", closed: "Nieczynne",
+        contactTitle: "Kontakt i lokalizacja", addrLabel: "Adres:", phoneLabel: "Telefon:", areaLabel: "Obszar działania:", areaVal: "Wrocław, Polska",
+        mapsBtn: "Otwórz w Google Maps", botNoteLabel: "Uwaga:", botNoteVal: "Wiadomości trafiają do Telegrama sklepu.",
+        msgTitle: "🚗 Nowe zapytanie VIN (AUTOPLOTPL)", msgVin: "VIN", msgCar: "Auto", msgParts: "Części",
+        msgType: "Opcja", msgName: "Klient", msgContact: "Kontakt", msgAttachedPhoto: "Zdjęcie listy: TAK"
       },
       ru: {
-        title: "AUTOPLOTPL — Магазин автозапчастей во Вроцлаве",
-        headerSub: "Автозапчасти • Вроцлав, ul. Partynicka 62/2",
-        callBtn: "Позвонить: +48 793 942 455",
-        heroTitle: "AUTOPLOTPL — Магазин автозапчастей во Вроцлаве",
-        heroDesc: "Предлагаем оригинальные и аналоговые автозапчасти под заказ для легковых и коммерческих авто. Профессиональная помощь в подборе, быстрое выполнение заказов. Ждём вас.",
-        vinCta: "Начать подбор по VIN",
-        fbBtn: "Профиль Facebook",
-        wizTitle: "Подбор запчастей по VIN-коду — пошагово",
-        step1Pill: "1. Проверка VIN",
-        step2Pill: "2. Какие детали",
-        step3Pill: "3. Контакт и Telegram",
-        ocrLabel: "Сфотографируйте или выберите фото техпаспорта (VIN)",
-        ocrHint: "Сделайте фото или загрузите снимок техпаспорта — мы попробуем автоматически распознать VIN-код.",
-        ocrScanning: "Распознаю VIN с фото...",
-        ocrFound: "Найден кандидат на VIN: {vin}. Проверьте его и нажмите «Проверить VIN».",
-        ocrNotFound: "Не удалось чётко распознать 17-значный VIN с фото. Введите или поправьте вручную.",
-        ocrError: "Ошибка распознавания фото. Введите VIN вручную.",
-        vinLabel: "Шаг 1: VIN-код (17 символов)",
-        vinPrompt: "Введите 17 символов (без букв I, O, Q) или используйте фото выше.",
-        checkVinBtn: "Проверить VIN и перейти дальше",
-        vinErrLen: "VIN должен содержать ровно 17 символов (сейчас: {n}/17).",
-        vinErrCheck: "Контрольная цифра VIN (9-й символ) не совпадает — проверьте ввод.",
-        vinOk: "VIN проверен! WMI (производитель): {wmi} • Модельный год: {year}.",
-        vinConfirmedBadge: "Проверенный VIN: {vin} ({wmi}, год: {year})",
-        partTypeLabel: "Шаг 2: Предпочтение по деталям",
-        optAny: "Оригинал или аналог (подберём)",
-        optOem: "Только оригинал (OEM)",
-        optAftermarket: "Аналог (Aftermarket)",
-        partsLabel: "Что именно нужно подобрать?",
-        voiceBtn: "🎤 Надиктовать голосом",
-        voiceListening: "🎙️ Слушаю... говорите",
-        voiceStopped: "Голосовой ввод завершён.",
-        voiceUnsupported: "Ваш браузер не поддерживает распознавание речи.",
-        mechOcrLabel: "Фото списка от мастера / дефектовки (необязательно)",
-        mechOcrHint: "Можно прикрепить фото списка от мастера — мы распознаем текст и прикрепим фото к заявке.",
-        mechOcrScanning: "Распознаю текст со снимка списка...",
-        mechOcrSuccess: "Текст распознан! Вы можете вставить его в поле ниже.",
-        mechOcrEmpty: "Текст не удалось чётко распознать, но фото прикреплено к заявке.",
-        mechOcrFail: "Ошибка OCR, но файл сохранён для отправки.",
-        insertMechBtn: "Вставить распознанный текст в поле",
-        clearMechBtn: "Удалить фото",
-        partsErr: "Укажите нужные детали или прикрепите фото списка от мастера.",
-        backBtn: "Назад",
-        nextContactBtn: "Далее: контакт для связи",
-        nameLabel: "Шаг 3: Как к вам обращаться?",
-        phoneReqLabel: "Ваш телефон / WhatsApp / Telegram (обязательно)",
-        phoneErr: "Укажите телефон или мессенджер, чтобы Татьяна могла с вами связаться.",
-        sendBotBtn: "Отправить в чат Татьяне (Бот)",
-        openTgBtn: "Открыть Telegram с текстом",
-        tgMissingCfg: "Bot API не настроен — нажмите «Открыть Telegram с текстом» или пропишите TELEGRAM_CONFIG в коде.",
-        tgSentOk: "Заявка отправлена в чат Татьяны в Telegram!",
-        tgSentOkWithPhoto: "Заявка и фото списка отправлены в Telegram!",
-        tgSentErr: "Ошибка отправки через Bot API. Нажмите «Открыть Telegram с текстом».",
-        servicesTitle: "Услуги и ассортимент",
-        srv1: "Подбор оригинальных запчастей и аналогов по VIN-коду",
-        srv2: "Запчасти для легковых и коммерческих автомобилей",
-        srv3: "Масла, технические жидкости, фильтры, лампы, омыватели",
-        srv4: "Быстрая обработка заказов во Вроцлаве",
-        hoursTitle: "Часы работы",
-        mon: "Понедельник", tue: "Вторник", wed: "Среда", thu: "Четверг", fri: "Пятница", sat: "Суббота", sun: "Воскресенье",
-        closed: "Выходной",
-        contactTitle: "Контакты и адрес",
-        addrLabel: "Адрес:",
-        phoneLabel: "Телефон:",
-        areaLabel: "Зона обслуживания:",
-        areaVal: "Вроцлав, Польша",
-        mapsBtn: "Открыть в Google Картах",
-        botNoteLabel: "Примечание:",
-        botNoteVal: "Сообщения и прикреплённые фото отправляются напрямую в Telegram магазина.",
-        msgTitle: "🚗 Новая заявка по VIN (AUTOPLOTPL)",
-        msgVin: "VIN",
-        msgParts: "Детали",
-        msgType: "Вариант",
-        msgName: "Клиент",
-        msgContact: "Контакт",
-        msgAttachedPhoto: "Прикреплено фото списка от мастера: ДА"
+        title: "AUTOPLOTPL — Магазин автозапчастей во Вроцлаве", headerSub: "Автозапчасти • Вроцлав, ul. Partynicka 62/2",
+        callBtn: "Позвонить: +48 793 942 455", heroTitle: "AUTOPLOTPL — Магазин автозапчастей во Вроцлаве",
+        heroDesc: "Предлагаем оригинальные и аналоговые автозапчасти под заказ для легковых и коммерческих авто. Профессиональная помощь в подборе, быстрое выполнение заказов.",
+        vinCta: "Начать подбор по VIN", fbBtn: "Профиль Facebook", wizTitle: "Подбор запчастей по VIN-коду — пошагово",
+        step1Pill: "1. Проверка VIN", step2Pill: "2. Авто и детали", step3Pill: "3. Контакт и Telegram",
+        ocrLabel: "Фото техпаспорта (VIN)", ocrHint: "Загрузите фото техпаспорта — попробуем распознать VIN.",
+        ocrScanning: "Распознаю VIN...", ocrFound: "Найден VIN: {vin}. Нажмите «Проверить VIN».",
+        ocrNotFound: "Не удалось прочитать 17 символов VIN. Введите вручную.", ocrError: "Ошибка OCR. Введите VIN вручную.",
+        vinLabel: "Шаг 1: VIN-код (17 символов)", vinPrompt: "Введите 17 символов (без I, O, Q) или фото выше.",
+        checkVinBtn: "Проверить VIN и перейти дальше", vinErrLen: "Нужно 17 символов (сейчас: {n}/17).",
+        vinWarnCheck: "Внимание: 9-й символ не совпал — переходим дальше, но проверьте VIN.",
+        vinOk: "VIN: {vin} • {brand} • год: {year}.", vinConfirmedBadge: "VIN: {vin} ({brand}, год: {year})",
+        brandLabel: "Марка (необяз.)", modelLabel: "Модель (необяз.)", yearLabel: "Год (необяз.)",
+        engineLabel: "Двигатель (необяз.)", plateLabel: "Госномер (необяз.)", partTypeLabel: "Шаг 2: Вариант деталей",
+        optAny: "Оригинал или аналог (подберём)", optOem: "Только оригинал (OEM)", optAftermarket: "Аналог (Aftermarket)",
+        partsLabel: "Что нужно подобрать?", voiceBtn: "🎤 Надиктовать голосом", voiceListening: "🎙️ Слушаю...",
+        voiceStopped: "Готово.", voiceUnsupported: "Браузер не поддерживает голос.",
+        mechOcrLabel: "Фото списка от мастера (необяз.)", mechOcrHint: "Можно прикрепить фото списка от мастера.",
+        mechOcrScanning: "Читаю текст...", mechOcrSuccess: "Текст распознан!", mechOcrEmpty: "Фото прикреплено.",
+        mechOcrFail: "Ошибка OCR, фото сохранено.", insertMechBtn: "Вставить текст", clearMechBtn: "Удалить фото",
+        partsErr: "Укажите детали или фото.", backBtn: "Назад", nextContactBtn: "Далее: контакт",
+        nameLabel: "Шаг 3: Имя", phoneReqLabel: "Телефон / WhatsApp / Telegram (обязательно)", phoneErr: "Укажите контакт.",
+        sendBotBtn: "Отправить в чат Татьяне (Бот)", openTgBtn: "Открыть Telegram с текстом",
+        tgMissingCfg: "Нет botToken/proxyUrl — используйте «Открыть Telegram с текстом».",
+        tgSentOk: "Отправлено в Telegram!", tgSentOkWithPhoto: "Отправлены текст и фото!", tgSentErr: "Ошибка отправки — используйте «Открыть Telegram с текстом».",
+        servicesTitle: "Услуги и ассортимент", srv1: "Подбор оригинальных запчастей и аналогов по VIN-коду",
+        srv2: "Запчасти для легковых и коммерческих автомобилей", srv3: "Масла, технические жидкости, фильтры, лампы, омыватели",
+        srv4: "Быстрая обработка заказов во Вроцлаве", hoursTitle: "Часы работы",
+        mon: "Понедельник", tue: "Вторник", wed: "Среда", thu: "Четверг", fri: "Пятница", sat: "Суббота", sun: "Воскресенье", closed: "Выходной",
+        contactTitle: "Контакты и адрес", addrLabel: "Адрес:", phoneLabel: "Телефон:", areaLabel: "Зона обслуживания:", areaVal: "Вроцлав, Польша",
+        mapsBtn: "Открыть в Google Картах", botNoteLabel: "Примечание:", botNoteVal: "Сообщения идут в Telegram магазина.",
+        msgTitle: "🚗 Новая заявка по VIN (AUTOPLOTPL)", msgVin: "VIN", msgCar: "Авто", msgParts: "Детали",
+        msgType: "Вариант", msgName: "Клиент", msgContact: "Контакт", msgAttachedPhoto: "Фото списка: ДА"
       },
       uk: {
-        title: "AUTOPLOTPL — Магазин автозапчастин у Вроцлаві",
-        headerSub: "Автозапчастини • Вроцлав, ul. Partynicka 62/2",
-        callBtn: "Зателефонувати: +48 793 942 455",
-        heroTitle: "AUTOPLOTPL — Магазин автозапчастин у Вроцлаві",
-        heroDesc: "Пропонуємо оригінальні та замінники автозапчастин під замовлення для легкових і вантажних авто. Фахова допомога у підборі, швидке виконання замовлень. Запрошуємо.",
-        vinCta: "Почати підбір за VIN",
-        fbBtn: "Профіль Facebook",
-        wizTitle: "Підбір запчастин за VIN-кодом — покроково",
-        step1Pill: "1. Перевірка VIN",
-        step2Pill: "2. Які деталі",
-        step3Pill: "3. Контакт і Telegram",
-        ocrLabel: "Зробіть або виберіть фото техпаспорта (VIN)",
-        ocrHint: "Зробіть фото або завантажте знімок техпаспорта — ми спробуємо автоматично розпізнати VIN-код.",
-        ocrScanning: "Розпізнаю VIN з фото...",
-        ocrFound: "Знайдено ймовірний VIN: {vin}. Перевірте його та натисніть «Перевірити VIN».",
-        ocrNotFound: "Не вдалося чітко розпізнати 17-значний VIN з фото. Введіть або виправте вручну.",
-        ocrError: "Помилка розпізнавання фото. Введіть VIN вручну.",
-        vinLabel: "Крок 1: VIN-код (17 символів)",
-        vinPrompt: "Введіть 17 символів (без літер I, O, Q) або використайте фото вище.",
-        checkVinBtn: "Перевірити VIN і перейти далі",
-        vinErrLen: "VIN має містити рівно 17 символів (зараз: {n}/17).",
-        vinErrCheck: "Контрольна цифра VIN (9-й символ) не збігається — перевірте номер.",
-        vinOk: "VIN перевірено! WMI (виробник): {wmi} • Модельний рік: {year}.",
-        vinConfirmedBadge: "Перевірений VIN: {vin} ({wmi}, рік: {year})",
-        partTypeLabel: "Крок 2: Перевага щодо деталей",
-        optAny: "Оригінал або замінник (підберемо)",
-        optOem: "Лише оригінал (OEM)",
-        optAftermarket: "Замінник (Aftermarket)",
-        partsLabel: "Що саме потрібно підібрати?",
-        voiceBtn: "🎤 Надиктувати голосом",
-        voiceListening: "🎙️ Слухаю... говоріть",
-        voiceStopped: "Голосовий ввід завершено.",
-        voiceUnsupported: "Ваш браузер не підтримує розпізнавання голосу.",
-        mechOcrLabel: "Фото списку від майстра / дефектовки (необов'язково)",
-        mechOcrHint: "Можна завантажити фото аркуша від майстра — ми розпізнаємо текст і додамо фото до заявки.",
-        mechOcrScanning: "Розпізнаю текст з аркуша...",
-        mechOcrSuccess: "Текст розпізнано! Ви можете вставити його у поле.",
-        mechOcrEmpty: "Не вдалося розпізнати текст, але фото збережено для відправки.",
-        mechOcrFail: "Помилка OCR, але файл прикріплено до заявки.",
-        insertMechBtn: "Вставити розпізнаний текст у поле",
-        clearMechBtn: "Видалити фото",
-        partsErr: "Вкажіть назву деталі або додайте фото списку від майстра.",
-        backBtn: "Назад",
-        nextContactBtn: "Далі: контакт для зв'язку",
-        nameLabel: "Крок 3: Як до вас звертатися?",
-        phoneReqLabel: "Ваш телефон / WhatsApp / Telegram (обов'язково)",
-        phoneErr: "Вкажіть телефон або контакт, щоб Тетяна могла зв'язатися з вами.",
-        sendBotBtn: "Надіслати в чат Тетяні (Бот)",
-        openTgBtn: "Відкрити Telegram з текстом",
-        tgMissingCfg: "Bot API не налаштовано — натисніть «Відкрити Telegram з текстом» або заповніть TELEGRAM_CONFIG у коді.",
-        tgSentOk: "Заявку надіслано до чату Тетяни в Telegram!",
-        tgSentOkWithPhoto: "Заявку та фото списку надіслано до Telegram!",
-        tgSentErr: "Не вдалося надіслати через Bot API. Натисніть «Відкрити Telegram з текстом».",
-        servicesTitle: "Послуги та асортимент",
-        srv1: "Підбір оригінальних запчастин і замінників за VIN-кодом",
-        srv2: "Запчастини для легкових і вантажних автомобілів",
-        srv3: "Мастила, технічні рідини, фільтри, лампи, омивачі",
-        srv4: "Швидке виконання замовлень у Вроцлаві",
-        hoursTitle: "Графік роботи",
-        mon: "Понеділок", tue: "Вівторок", wed: "Середа", thu: "Четвер", fri: "П'ятниця", sat: "Субота", sun: "Неділя",
-        closed: "Вихідний",
-        contactTitle: "Контакти та адреса",
-        addrLabel: "Адреса:",
-        phoneLabel: "Телефон:",
-        areaLabel: "Зона обслуговування:",
-        areaVal: "Вроцлав, Польща",
-        mapsBtn: "Відкрити в Google Картах",
-        botNoteLabel: "Примітка:",
-        botNoteVal: "Повідомлення та прикріплені фото надсилаються безпосередньо в Telegram магазину.",
-        msgTitle: "🚗 Нова заявка за VIN (AUTOPLOTPL)",
-        msgVin: "VIN",
-        msgParts: "Деталі",
-        msgType: "Варіант",
-        msgName: "Клієнт",
-        msgContact: "Контакт",
-        msgAttachedPhoto: "Додано фото списку від майстра: ТАК"
+        title: "AUTOPLOTPL — Магазин автозапчастин у Вроцлаві", headerSub: "Автозапчастини • Вроцлав, ul. Partynicka 62/2",
+        callBtn: "Зателефонувати: +48 793 942 455", heroTitle: "AUTOPLOTPL — Магазин автозапчастин у Вроцлаві",
+        heroDesc: "Пропонуємо оригінальні та замінники автозапчастин під замовлення для легкових і вантажних авто. Фахова допомога у підборі, швидке виконання замовлень.",
+        vinCta: "Почати підбір за VIN", fbBtn: "Профіль Facebook", wizTitle: "Підбір запчастин за VIN-кодом — покроково",
+        step1Pill: "1. Перевірка VIN", step2Pill: "2. Авто і деталі", step3Pill: "3. Контакт і Telegram",
+        ocrLabel: "Фото техпаспорта (VIN)", ocrHint: "Завантажте фото техпаспорта — спробуємо розпізнати VIN.",
+        ocrScanning: "Розпізнаю VIN...", ocrFound: "Знайдено VIN: {vin}. Натисніть «Перевірити VIN».",
+        ocrNotFound: "Не вдалося прочитати 17 символів VIN. Введіть вручну.", ocrError: "Помилка OCR. Введіть VIN вручну.",
+        vinLabel: "Крок 1: VIN-код (17 символів)", vinPrompt: "Введіть 17 символів (без I, O, Q) або фото вище.",
+        checkVinBtn: "Перевірити VIN і перейти далі", vinErrLen: "Потрібно 17 символів (зараз: {n}/17).",
+        vinWarnCheck: "Увага: 9-й символ не збігся — переходимо далі, але перевірте VIN.",
+        vinOk: "VIN: {vin} • {brand} • рік: {year}.", vinConfirmedBadge: "VIN: {vin} ({brand}, рік: {year})",
+        brandLabel: "Марка (необов'яз.)", modelLabel: "Модель (необов'яз.)", yearLabel: "Рік (необов'яз.)",
+        engineLabel: "Двигун (необов'яз.)", plateLabel: "Номер авто (необов'яз.)", partTypeLabel: "Крок 2: Варіант деталей",
+        optAny: "Оригінал або замінник (підберемо)", optOem: "Лише оригінал (OEM)", optAftermarket: "Замінник (Aftermarket)",
+        partsLabel: "Що потрібно підібрати?", voiceBtn: "🎤 Надиктувати голосом", voiceListening: "🎙️ Слухаю...",
+        voiceStopped: "Готово.", voiceUnsupported: "Браузер не підтримує голос.",
+        mechOcrLabel: "Фото списку від майстра (необов'яз.)", mechOcrHint: "Можна додати фото списку від майстра.",
+        mechOcrScanning: "Читаю текст...", mechOcrSuccess: "Текст розпізнано!", mechOcrEmpty: "Фото додано.",
+        mechOcrFail: "Помилка OCR, фото збережено.", insertMechBtn: "Вставити текст", clearMechBtn: "Видалити фото",
+        partsErr: "Вкажіть деталі або фото.", backBtn: "Назад", nextContactBtn: "Далі: контакт",
+        nameLabel: "Крок 3: Ім'я", phoneReqLabel: "Телефон / WhatsApp / Telegram (обов'язково)", phoneErr: "Вкажіть контакт.",
+        sendBotBtn: "Надіслати в чат Тетяні (Бот)", openTgBtn: "Відкрити Telegram з текстом",
+        tgMissingCfg: "Немає botToken/proxyUrl — використайте «Відкрити Telegram з текстом».",
+        tgSentOk: "Надіслано в Telegram!", tgSentOkWithPhoto: "Надіслано текст і фото!", tgSentErr: "Помилка — використайте «Відкрити Telegram з текстом».",
+        servicesTitle: "Послуги та асортимент", srv1: "Підбір оригінальних запчастин і замінників за VIN-кодом",
+        srv2: "Запчастини для легкових і вантажних автомобілів", srv3: "Мастила, технічні рідини, фільтри, лампи, омивачі",
+        srv4: "Швидке виконання замовлень у Вроцлаві", hoursTitle: "Графік роботи",
+        mon: "Понеділок", tue: "Вівторок", wed: "Середа", thu: "Четвер", fri: "П'ятниця", sat: "Субота", sun: "Неділя", closed: "Вихідний",
+        contactTitle: "Контакти та адреса", addrLabel: "Адреса:", phoneLabel: "Телефон:", areaLabel: "Зона обслуговування:", areaVal: "Вроцлав, Польща",
+        mapsBtn: "Відкрити в Google Картах", botNoteLabel: "Примітка:", botNoteVal: "Повідомлення йдуть у Telegram магазину.",
+        msgTitle: "🚗 Нова заявка за VIN (AUTOPLOTPL)", msgVin: "VIN", msgCar: "Авто", msgParts: "Деталі",
+        msgType: "Варіант", msgName: "Клієнт", msgContact: "Контакт", msgAttachedPhoto: "Фото списку: ТАК"
       }
     };
 
-    const TRANSLITERATION_MAP = {
-      A:1, B:2, C:3, D:4, E:5, F:6, G:7, H:8,
-      J:1, K:2, L:3, M:4, N:5, P:7, R:9,
-      S:2, T:3, U:4, V:5, W:6, X:7, Y:8, Z:9
-    };
+    const TRANSLITERATION_MAP = { A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:8,J:1,K:2,L:3,M:4,N:5,P:7,R:9,S:2,T:3,U:4,V:5,W:6,X:7,Y:8,Z:9 };
     const WEIGHTS = [8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2];
-    const YEAR_CODES = {
-      A:2010, B:2011, C:2012, D:2013, E:2014, F:2015, G:2016, H:2017,
-      J:2018, K:2019, L:2020, M:2021, N:2022, P:2023, R:2024, S:2025,
-      T:2026, V:2027, W:2028, X:2029, Y:2030,
-      "1":2001, "2":2002, "3":2003, "4":2004, "5":2005, "6":2006, "7":2007, "8":2008, "9":2009
-    };
-
-    function charVal(ch) {
-      if (/[0-9]/.test(ch)) return Number(ch);
-      return TRANSLITERATION_MAP[ch] || 0;
-    }
+    const YEAR_CODES = { A:2010,B:2011,C:2012,D:2013,E:2014,F:2015,G:2016,H:2017,J:2018,K:2019,L:2020,M:2021,N:2022,P:2023,R:2024,S:2025,T:2026,V:2027,W:2028,X:2029,Y:2030,"1":2001,"2":2002,"3":2003,"4":2004,"5":2005,"6":2006,"7":2007,"8":2008,"9":2009 };
+    const charVal = (ch) => /[0-9]/.test(ch) ? Number(ch) : (TRANSLITERATION_MAP[ch] || 0);
 
     function validateVin(vin) {
       if (vin.length !== 17) return { valid: false, reason: "len" };
       let sum = 0;
-      for (let i = 0; i < 17; i++) {
-        sum += charVal(vin[i]) * WEIGHTS[i];
-      }
+      for (let i = 0; i < 17; i++) sum += charVal(vin[i]) * WEIGHTS[i];
       const mod = sum % 11;
       const expected = mod === 10 ? "X" : String(mod);
-      const actual = vin[8];
-      const year = YEAR_CODES[vin[9]] || "—";
       const wmi = vin.slice(0, 3);
-      return {
-        valid: expected === actual,
-        reason: expected === actual ? "ok" : "check",
-        wmi,
-        year
-      };
+      return { valid: expected === vin[8], reason: expected === vin[8] ? "ok" : "check", wmi, brand: WMI_BRANDS[wmi] || wmi, year: YEAR_CODES[vin[9]] || "—" };
     }
 
     function extractVinCandidate(rawText) {
-      const cleaned = (rawText || "")
-        .toUpperCase()
-        .replace(/O/g, "0")
-        .replace(/I/g, "1")
-        .replace(/Q/g, "0");
+      const cleaned = (rawText || "").toUpperCase().replace(/O/g, "0").replace(/I/g, "1").replace(/Q/g, "0");
       const matches = cleaned.match(/[A-HJ-NPR-Z0-9]{17}/g) || [];
-      for (const candidate of matches) {
-        if (validateVin(candidate).valid) return candidate;
-      }
-      return matches[0] || "";
+      return matches.find((m) => validateVin(m).valid) || matches[0] || "";
     }
 
-    let currentLang = "pl";
-    let vinMeta = { vin: "", wmi: "", year: "" };
-    let mechanicPhotoFile = null;
-    let recognizedMechanicText = "";
-    let speechRecognizer = null;
-    let isRecordingVoice = false;
+    let currentLang = "pl", vinMeta = { vin: "", wmi: "", brand: "", year: "" }, mechanicPhotoFile = null, recognizedMechanicText = "", speechRecognizer = null, isRecordingVoice = false;
 
     function setLanguage(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang;
-      const d = TRANSLATIONS[lang];
-      document.title = d.title;
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (d[key]) el.textContent = d[key];
-      });
-      document.querySelectorAll(".lang-btn").forEach((b) => {
-        b.classList.toggle("active", b.getAttribute("data-lang") === lang);
-      });
+      currentLang = lang; document.documentElement.lang = lang;
+      const d = TRANSLATIONS[lang]; document.title = d.title;
+      document.querySelectorAll("[data-i18n]").forEach((el) => { const k = el.getAttribute("data-i18n"); if (d[k]) el.textContent = d[k]; });
+      document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.getAttribute("data-lang") === lang));
       updateSummaryPreview();
     }
-
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
-      btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-lang")));
-    });
+    document.querySelectorAll(".lang-btn").forEach((btn) => btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-lang"))));
 
     function goToStep(stepNum) {
       [1, 2, 3].forEach((n) => {
@@ -731,286 +391,146 @@
       updateSummaryPreview();
     }
 
-    const vinInput = document.getElementById("vinInput");
-    const vinStatus = document.getElementById("vinStatus");
-    const docPhotoInput = document.getElementById("docPhotoInput");
-    const docPreview = document.getElementById("docPreview");
-    const ocrStatus = document.getElementById("ocrStatus");
-
-    vinInput.addEventListener("input", () => {
-      vinInput.value = vinInput.value.toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g, "");
-    });
+    const vinInput = document.getElementById("vinInput"), vinStatus = document.getElementById("vinStatus");
+    const docPhotoInput = document.getElementById("docPhotoInput"), docPreview = document.getElementById("docPreview"), ocrStatus = document.getElementById("ocrStatus");
+    vinInput.addEventListener("input", () => { vinInput.value = vinInput.value.toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g, ""); });
 
     docPhotoInput.addEventListener("change", async (e) => {
-      const file = e.target.files && e.target.files[0];
-      const d = TRANSLATIONS[currentLang];
+      const file = e.target.files && e.target.files[0], d = TRANSLATIONS[currentLang];
       if (!file) return;
-
-      const readerUrl = URL.createObjectURL(file);
-      docPreview.src = readerUrl;
-      docPreview.style.display = "block";
-      ocrStatus.className = "status-msg status-warn";
-      ocrStatus.textContent = d.ocrScanning;
-
+      docPreview.src = URL.createObjectURL(file); docPreview.style.display = "block";
+      ocrStatus.className = "status-msg status-warn"; ocrStatus.textContent = d.ocrScanning;
       try {
-        if (!window.Tesseract) throw new Error("Tesseract unavailable");
+        if (!window.Tesseract) throw new Error();
         const { data } = await window.Tesseract.recognize(file, "eng");
         const foundVin = extractVinCandidate(data && data.text);
-        if (foundVin) {
-          vinInput.value = foundVin;
-          ocrStatus.className = "status-msg status-ok";
-          ocrStatus.textContent = d.ocrFound.replace("{vin}", foundVin);
-        } else {
-          ocrStatus.className = "status-msg status-warn";
-          ocrStatus.textContent = d.ocrNotFound;
-        }
-      } catch (_) {
-        ocrStatus.className = "status-msg status-err";
-        ocrStatus.textContent = d.ocrError;
-      }
+        if (foundVin) { vinInput.value = foundVin; ocrStatus.className = "status-msg status-ok"; ocrStatus.textContent = d.ocrFound.replace("{vin}", foundVin); }
+        else { ocrStatus.className = "status-msg status-warn"; ocrStatus.textContent = d.ocrNotFound; }
+      } catch (_) { ocrStatus.className = "status-msg status-err"; ocrStatus.textContent = d.ocrError; }
     });
 
     document.getElementById("checkVinBtn").addEventListener("click", () => {
-      const d = TRANSLATIONS[currentLang];
-      const raw = vinInput.value.trim();
-      const res = validateVin(raw);
-      if (!res.valid && res.reason === "len") {
-        vinStatus.className = "status-msg status-err";
-        vinStatus.textContent = d.vinErrLen.replace("{n}", raw.length);
-        return;
-      }
-      if (!res.valid && res.reason === "check") {
-        vinStatus.className = "status-msg status-err";
-        vinStatus.textContent = d.vinErrCheck;
-        return;
-      }
-      vinMeta = { vin: raw, wmi: res.wmi, year: res.year };
-      vinStatus.className = "status-msg status-ok";
-      vinStatus.textContent = d.vinOk.replace("{wmi}", res.wmi).replace("{year}", res.year);
-      document.getElementById("vinBadge").textContent = d.vinConfirmedBadge
-        .replace("{vin}", raw)
-        .replace("{wmi}", res.wmi)
-        .replace("{year}", res.year);
+      const d = TRANSLATIONS[currentLang], raw = vinInput.value.trim(), res = validateVin(raw);
+      if (res.reason === "len") { vinStatus.className = "status-msg status-err"; vinStatus.textContent = d.vinErrLen.replace("{n}", raw.length); return; }
+      vinMeta = { vin: raw, wmi: res.wmi, brand: res.brand, year: res.year };
+      if (!document.getElementById("carBrand").value && res.brand) document.getElementById("carBrand").value = res.brand;
+      if (!document.getElementById("carYear").value && res.year !== "—") document.getElementById("carYear").value = String(res.year);
+      vinStatus.className = res.valid ? "status-msg status-ok" : "status-msg status-warn";
+      vinStatus.textContent = res.valid ? d.vinOk.replace("{vin}", raw).replace("{brand}", res.brand).replace("{year}", res.year) : d.vinWarnCheck;
+      document.getElementById("vinBadge").textContent = d.vinConfirmedBadge.replace("{vin}", raw).replace("{brand}", res.brand).replace("{year}", res.year);
       goToStep(2);
     });
 
     document.getElementById("backToVinBtn").addEventListener("click", () => goToStep(1));
 
-    const voiceDictateBtn = document.getElementById("voiceDictateBtn");
-    const voiceStatus = document.getElementById("voiceStatus");
-    const partsInput = document.getElementById("partsInput");
-
+    const voiceDictateBtn = document.getElementById("voiceDictateBtn"), voiceStatus = document.getElementById("voiceStatus"), partsInput = document.getElementById("partsInput");
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRec) {
       speechRecognizer = new SpeechRec();
-      speechRecognizer.continuous = false;
-      speechRecognizer.interimResults = false;
-
-      speechRecognizer.onstart = () => {
-        isRecordingVoice = true;
-        voiceDictateBtn.classList.add("recording");
-        const d = TRANSLATIONS[currentLang];
-        voiceStatus.className = "status-msg status-warn";
-        voiceStatus.textContent = d.voiceListening;
-      };
-
-      speechRecognizer.onresult = (evt) => {
-        const transcript = evt.results[0] && evt.results[0][0] && evt.results[0][0].transcript;
-        if (transcript) {
-          partsInput.value = partsInput.value ? `${partsInput.value}, ${transcript}` : transcript;
-          updateSummaryPreview();
-        }
-      };
-
-      speechRecognizer.onerror = () => {
-        isRecordingVoice = false;
-        voiceDictateBtn.classList.remove("recording");
-        voiceStatus.className = "status-msg status-err";
-        voiceStatus.textContent = TRANSLATIONS[currentLang].voiceStopped;
-      };
-
-      speechRecognizer.onend = () => {
-        isRecordingVoice = false;
-        voiceDictateBtn.classList.remove("recording");
-        voiceStatus.className = "status-msg status-ok";
-        voiceStatus.textContent = TRANSLATIONS[currentLang].voiceStopped;
-      };
-
-      voiceDictateBtn.addEventListener("click", () => {
-        if (isRecordingVoice) {
-          speechRecognizer.stop();
-          return;
-        }
-        const langMap = { pl: "pl-PL", ru: "ru-RU", uk: "uk-UA" };
-        speechRecognizer.lang = langMap[currentLang] || "pl-PL";
-        speechRecognizer.start();
-      });
+      speechRecognizer.onstart = () => { isRecordingVoice = true; voiceDictateBtn.classList.add("recording"); voiceStatus.className = "status-msg status-warn"; voiceStatus.textContent = TRANSLATIONS[currentLang].voiceListening; };
+      speechRecognizer.onresult = (evt) => { const t = evt.results[0]?.[0]?.transcript; if (t) { partsInput.value = partsInput.value ? `${partsInput.value}, ${t}` : t; updateSummaryPreview(); } };
+      speechRecognizer.onerror = speechRecognizer.onend = () => { isRecordingVoice = false; voiceDictateBtn.classList.remove("recording"); voiceStatus.className = "status-msg status-ok"; voiceStatus.textContent = TRANSLATIONS[currentLang].voiceStopped; };
+      voiceDictateBtn.addEventListener("click", () => { if (isRecordingVoice) return speechRecognizer.stop(); speechRecognizer.lang = ({ pl:"pl-PL", ru:"ru-RU", uk:"uk-UA" })[currentLang] || "pl-PL"; speechRecognizer.start(); });
     } else {
-      voiceDictateBtn.addEventListener("click", () => {
-        voiceStatus.className = "status-msg status-warn";
-        voiceStatus.textContent = TRANSLATIONS[currentLang].voiceUnsupported;
-      });
+      voiceDictateBtn.addEventListener("click", () => { voiceStatus.className = "status-msg status-warn"; voiceStatus.textContent = TRANSLATIONS[currentLang].voiceUnsupported; });
     }
 
-    const mechanicPhotoInput = document.getElementById("mechanicPhotoInput");
-    const mechanicPreview = document.getElementById("mechanicPreview");
-    const mechOcrStatus = document.getElementById("mechOcrStatus");
-    const mechOcrBtnRow = document.getElementById("mechOcrBtnRow");
-    const insertMechTextBtn = document.getElementById("insertMechTextBtn");
-    const clearMechanicPhotoBtn = document.getElementById("clearMechanicPhotoBtn");
-
+    const mechanicPhotoInput = document.getElementById("mechanicPhotoInput"), mechanicPreview = document.getElementById("mechanicPreview"), mechOcrStatus = document.getElementById("mechOcrStatus"), mechOcrBtnRow = document.getElementById("mechOcrBtnRow");
     mechanicPhotoInput.addEventListener("change", async (e) => {
-      const file = e.target.files && e.target.files[0];
-      const d = TRANSLATIONS[currentLang];
+      const file = e.target.files && e.target.files[0], d = TRANSLATIONS[currentLang];
       if (!file) return;
-      mechanicPhotoFile = file;
-      recognizedMechanicText = "";
-      mechanicPreview.src = URL.createObjectURL(file);
-      mechanicPreview.style.display = "block";
-      mechOcrBtnRow.style.display = "flex";
-      mechOcrStatus.className = "status-msg status-warn";
-      mechOcrStatus.textContent = d.mechOcrScanning;
-      updateSummaryPreview();
-
+      mechanicPhotoFile = file; recognizedMechanicText = "";
+      mechanicPreview.src = URL.createObjectURL(file); mechanicPreview.style.display = "block"; mechOcrBtnRow.style.display = "flex";
+      mechOcrStatus.className = "status-msg status-warn"; mechOcrStatus.textContent = d.mechOcrScanning; updateSummaryPreview();
       try {
-        if (!window.Tesseract) throw new Error("Tesseract unavailable");
-        const ocrLangMap = { pl: "pol", ru: "rus", uk: "ukr" };
-        const langCode = ocrLangMap[currentLang] || "pol";
-        const { data } = await window.Tesseract.recognize(file, langCode);
+        const { data } = await window.Tesseract.recognize(file, ({ pl:"pol", ru:"rus", uk:"ukr" })[currentLang] || "pol");
         const text = (data && data.text ? data.text.trim() : "");
-        if (text) {
-          recognizedMechanicText = text;
-          mechOcrStatus.className = "status-msg status-ok";
-          mechOcrStatus.textContent = d.mechOcrSuccess;
-        } else {
-          mechOcrStatus.className = "status-msg status-warn";
-          mechOcrStatus.textContent = d.mechOcrEmpty;
-        }
-      } catch (_) {
-        mechOcrStatus.className = "status-msg status-warn";
-        mechOcrStatus.textContent = d.mechOcrFail;
-      }
+        if (text) { recognizedMechanicText = text; mechOcrStatus.className = "status-msg status-ok"; mechOcrStatus.textContent = d.mechOcrSuccess; }
+        else { mechOcrStatus.className = "status-msg status-warn"; mechOcrStatus.textContent = d.mechOcrEmpty; }
+      } catch (_) { mechOcrStatus.className = "status-msg status-warn"; mechOcrStatus.textContent = d.mechOcrFail; }
     });
-
-    insertMechTextBtn.addEventListener("click", () => {
-      if (recognizedMechanicText) {
-        partsInput.value = partsInput.value ? `${partsInput.value}\n${recognizedMechanicText}` : recognizedMechanicText;
-        updateSummaryPreview();
-      }
-    });
-
-    clearMechanicPhotoBtn.addEventListener("click", () => {
-      mechanicPhotoFile = null;
-      recognizedMechanicText = "";
-      mechanicPhotoInput.value = "";
-      mechanicPreview.style.display = "none";
-      mechOcrBtnRow.style.display = "none";
-      mechOcrStatus.className = "status-msg status-warn";
-      mechOcrStatus.textContent = TRANSLATIONS[currentLang].mechOcrHint;
-      updateSummaryPreview();
-    });
+    document.getElementById("insertMechTextBtn").addEventListener("click", () => { if (recognizedMechanicText) { partsInput.value = partsInput.value ? `${partsInput.value}\n${recognizedMechanicText}` : recognizedMechanicText; updateSummaryPreview(); } });
+    document.getElementById("clearMechanicPhotoBtn").addEventListener("click", () => { mechanicPhotoFile = null; recognizedMechanicText = ""; mechanicPhotoInput.value = ""; mechanicPreview.style.display = "none"; mechOcrBtnRow.style.display = "none"; mechOcrStatus.textContent = TRANSLATIONS[currentLang].mechOcrHint; updateSummaryPreview(); });
 
     document.getElementById("toContactBtn").addEventListener("click", () => {
-      const d = TRANSLATIONS[currentLang];
-      const parts = partsInput.value.trim();
       const partsStatus = document.getElementById("partsStatus");
-      if (!parts && !mechanicPhotoFile) {
-        partsStatus.className = "status-msg status-err";
-        partsStatus.textContent = d.partsErr;
-        return;
-      }
-      partsStatus.textContent = "";
-      goToStep(3);
+      if (!partsInput.value.trim() && !mechanicPhotoFile) { partsStatus.className = "status-msg status-err"; partsStatus.textContent = TRANSLATIONS[currentLang].partsErr; return; }
+      partsStatus.textContent = ""; goToStep(3);
     });
-
     document.getElementById("backToPartsBtn").addEventListener("click", () => goToStep(2));
 
-    function buildTelegramMessage() {
-      const d = TRANSLATIONS[currentLang];
-      const partSelect = document.getElementById("partType");
-      const optionText = partSelect.options[partSelect.selectedIndex].textContent;
-      const parts = document.getElementById("partsInput").value.trim() || (mechanicPhotoFile ? "(Załączono zdjęcie listy / фото списка)" : "-");
-      const name = document.getElementById("clientName").value.trim() || "-";
-      const phone = document.getElementById("clientPhone").value.trim() || "-";
+    function buildCarSummary() {
+      const parts = [
+        document.getElementById("carBrand").value.trim(),
+        document.getElementById("carModel").value.trim(),
+        document.getElementById("carYear").value.trim(),
+        document.getElementById("carEngine").value.trim(),
+        document.getElementById("carPlate").value.trim() ? `nr rej. ${document.getElementById("carPlate").value.trim()}` : ""
+      ].filter(Boolean);
+      return parts.length ? parts.join(" • ") : "-";
+    }
 
+    function buildTelegramMessage() {
+      const d = TRANSLATIONS[currentLang], partSelect = document.getElementById("partType");
       const rows = [
         d.msgTitle,
-        `${d.msgVin}: ${vinMeta.vin || vinInput.value.trim()} (${vinMeta.wmi || "-"}, ${vinMeta.year || "-"})`,
-        `${d.msgParts}: ${parts}`,
-        `${d.msgType}: ${optionText}`,
-        `${d.msgName}: ${name}`,
-        `${d.msgContact}: ${phone}`
+        `${d.msgVin}: ${vinMeta.vin || vinInput.value.trim()}`,
+        `${d.msgCar}: ${buildCarSummary()}`,
+        `${d.msgParts}: ${partsInput.value.trim() || (mechanicPhotoFile ? "(фото списка)" : "-")}`,
+        `${d.msgType}: ${partSelect.options[partSelect.selectedIndex].textContent}`,
+        `${d.msgName}: ${document.getElementById("clientName").value.trim() || "-"}`,
+        `${d.msgContact}: ${document.getElementById("clientPhone").value.trim() || "-"}`
       ];
-      if (mechanicPhotoFile) {
-        rows.push(d.msgAttachedPhoto);
-      }
+      if (mechanicPhotoFile) rows.push(d.msgAttachedPhoto);
       return rows.join("\n");
     }
 
     function updateSummaryPreview() {
       const text = buildTelegramMessage();
       document.getElementById("finalSummary").textContent = text;
-      document.getElementById("openTelegramLink").href =
-        `https://t.me/share/url?url=${encodeURIComponent("AUTOPLOTPL")}&text=${encodeURIComponent(text)}`;
+      document.getElementById("openTelegramLink").href = `https://t.me/share/url?url=${encodeURIComponent("AUTOPLOTPL")}&text=${encodeURIComponent(text)}`;
     }
-
-    ["clientName", "clientPhone", "partsInput", "partType"].forEach((id) => {
+    ["clientName","clientPhone","partsInput","partType","carBrand","carModel","carYear","carEngine","carPlate"].forEach((id) => {
       document.getElementById(id).addEventListener("input", updateSummaryPreview);
       document.getElementById(id).addEventListener("change", updateSummaryPreview);
     });
 
     document.getElementById("sendTelegramBotBtn").addEventListener("click", async () => {
-      const d = TRANSLATIONS[currentLang];
-      const phone = document.getElementById("clientPhone").value.trim();
-      const contactStatus = document.getElementById("contactStatus");
-      const tgResultStatus = document.getElementById("tgResultStatus");
+      const d = TRANSLATIONS[currentLang], phone = document.getElementById("clientPhone").value.trim();
+      const contactStatus = document.getElementById("contactStatus"), tgResultStatus = document.getElementById("tgResultStatus");
+      if (!phone) { contactStatus.className = "status-msg status-err"; contactStatus.textContent = d.phoneErr; return; }
+      contactStatus.textContent = ""; updateSummaryPreview();
+      const fullMessage = buildTelegramMessage();
 
-      if (!phone) {
-        contactStatus.className = "status-msg status-err";
-        contactStatus.textContent = d.phoneErr;
+      if (TELEGRAM_CONFIG.proxyUrl) {
+        try {
+          const resp = await fetch(TELEGRAM_CONFIG.proxyUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chatId: TELEGRAM_CONFIG.chatId, text: fullMessage }) });
+          if (!resp.ok) throw new Error();
+          tgResultStatus.className = "status-msg status-ok"; tgResultStatus.textContent = d.tgSentOk;
+        } catch (_) { tgResultStatus.className = "status-msg status-err"; tgResultStatus.textContent = d.tgSentErr; }
         return;
       }
-      contactStatus.textContent = "";
-      updateSummaryPreview();
 
       if (!TELEGRAM_CONFIG.botToken || !TELEGRAM_CONFIG.chatId) {
-        tgResultStatus.className = "status-msg status-warn";
-        tgResultStatus.textContent = d.tgMissingCfg;
-        return;
+        tgResultStatus.className = "status-msg status-warn"; tgResultStatus.textContent = d.tgMissingCfg; return;
       }
 
       try {
-        const fullMessage = buildTelegramMessage();
         const textResp = await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendMessage`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            chat_id: TELEGRAM_CONFIG.chatId,
-            text: fullMessage
-          })
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: TELEGRAM_CONFIG.chatId, text: fullMessage })
         });
-        if (!textResp.ok) throw new Error("sendMessage failed");
-
+        if (!textResp.ok) throw new Error();
         if (mechanicPhotoFile) {
           const formData = new FormData();
-          formData.append("chat_id", TELEGRAM_CONFIG.chatId);
-          formData.append("photo", mechanicPhotoFile);
-          formData.append("caption", `${d.msgTitle} — lista od mechanika (${vinMeta.vin || vinInput.value.trim()})`);
-          const photoResp = await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendPhoto`, {
-            method: "POST",
-            body: formData
-          });
-          if (!photoResp.ok) throw new Error("sendPhoto failed");
-          tgResultStatus.className = "status-msg status-ok";
-          tgResultStatus.textContent = d.tgSentOkWithPhoto;
+          formData.append("chat_id", TELEGRAM_CONFIG.chatId); formData.append("photo", mechanicPhotoFile);
+          formData.append("caption", `${d.msgTitle} (${vinMeta.vin || vinInput.value.trim()})`);
+          const photoResp = await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendPhoto`, { method: "POST", body: formData });
+          if (!photoResp.ok) throw new Error();
+          tgResultStatus.className = "status-msg status-ok"; tgResultStatus.textContent = d.tgSentOkWithPhoto;
         } else {
-          tgResultStatus.className = "status-msg status-ok";
-          tgResultStatus.textContent = d.tgSentOk;
+          tgResultStatus.className = "status-msg status-ok"; tgResultStatus.textContent = d.tgSentOk;
         }
-      } catch (_) {
-        tgResultStatus.className = "status-msg status-err";
-        tgResultStatus.textContent = d.tgSentErr;
-      }
+      } catch (_) { tgResultStatus.className = "status-msg status-err"; tgResultStatus.textContent = d.tgSentErr; }
     });
 
     updateSummaryPreview();
